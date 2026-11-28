@@ -1,0 +1,172 @@
+#harvest-complete-preview .st-cover{display:grid;place-items:center;width:56px;height:62px;border-radius:11px;flex:none;overflow:hidden;background:#30473d;color:#c0d8cb;position:relative}
+#harvest-complete-preview .st-cover>svg{width:25px;height:25px;stroke-width:1.5}
+#harvest-complete-preview .st-cover>img{width:100%;height:100%;object-fit:cover}
+#harvest-complete-preview .st-sage{background:linear-gradient(145deg,#3d5549,#253c32);color:#c4dccb}
+#harvest-complete-preview .st-blue{background:linear-gradient(145deg,#3d5165,#263746);color:#c1d4e5}
+#harvest-complete-preview .st-violet{background:linear-gradient(145deg,#53485f,#393142);color:#d5c6e6}
+#harvest-complete-preview .st-sand{background:linear-gradient(145deg,#615345,#3f382e);color:#e0c9ab}
+#harvest-complete-preview .st-rose{background:linear-gradient(145deg,#63464d,#442f39);color:#e6c0c9}
+#harvest-complete-preview .st-cover.st-cover-large{width:100%;height:158px;border-radius:14px;margin-bottom:14px}
+#harvest-complete-preview .st-cover.st-cover-large>svg{width:45px;height:45px;stroke-width:1.2}
+#harvest-complete-preview .st-product-list{display:flex;flex-direction:column}
+#harvest-complete-preview .st-product-row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 1px;border-bottom:1px solid var(--hv-border);text-align:left}
+#harvest-complete-preview .st-product-row>svg{width:15px;height:15px;color:var(--hv-subtle)}
+#harvest-complete-preview .st-product-row strong{font-size:13px;line-height:1.4}
+#harvest-complete-preview .st-product-row .hv-tag{margin-top:3px}
+#harvest-complete-preview .st-product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#harvest-complete-preview .st-product-card{padding:10px;display:flex;flex-direction:column;gap:5px;text-align:left;min-width:0}
+#harvest-complete-preview .st-product-card .st-cover{width:100%;height:100px;margin-bottom:6px}
+#harvest-complete-preview .st-product-card strong{font-size:13px;line-height:1.4}
+#harvest-complete-preview .st-lines{display:flex;flex-direction:column}
+#harvest-complete-preview .st-row{display:flex;align-items:center;gap:11px;width:100%;min-width:0;min-height:60px;padding:13px 1px;border-bottom:1px solid var(--hv-border);text-align:left}
+#harvest-complete-preview .st-row:last-child{border-bottom:0}
+#harvest-complete-preview .st-row>svg{width:16px;height:16px;color:var(--hv-muted);flex:none}
+#harvest-complete-preview .st-row strong{font-size:13px;line-height:1.5}
+#harvest-complete-preview .st-row .hv-muted{overflow-wrap:anywhere}
+#harvest-complete-preview .st-row .st-icon{width:35px;height:37px;border-radius:10px;background:#2b3337;color:var(--hv-blue);display:grid;place-items:center;flex:none}
+#harvest-complete-preview .st-icon svg{width:17px;height:17px}
+#harvest-complete-preview .st-list{padding:1px 13px}
+#harvest-complete-preview .st-list .st-row{padding-top:13px;padding-bottom:13px}
+#harvest-complete-preview .st-align-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+#harvest-complete-preview .st-color-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+#harvest-complete-preview .st-color{width:25px;height:25px;border-radius:50%;border:2px solid transparent}
+#harvest-complete-preview .st-color.st-selected{border-color:#d7e0d7;box-shadow:0 0 0 2px var(--hv-bg) inset}
+#harvest-complete-preview .st-lessons{margin:5px 0 13px}
+#harvest-complete-preview .st-lesson-edit{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--hv-border)}
+#harvest-complete-preview .st-lesson-edit strong{font-size:13px}
+#harvest-complete-preview .st-order{display:grid;place-items:center;width:28px;height:32px;border-radius:8px;background:#2e3237;color:var(--hv-muted);font-size:12px;flex:none}
+#harvest-complete-preview .st-file-drop{display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center;padding:30px 17px;border:1px dashed #505962;border-radius:15px;background:#20262b;margin:14px 0}
+#harvest-complete-preview .st-file-drop>svg{width:29px;height:29px;color:var(--hv-blue)}
+#harvest-complete-preview .st-file-drop strong{overflow-wrap:anywhere;max-width:100%}
+#harvest-complete-preview .st-summary{display:flex;flex-direction:column;gap:10px;margin:20px 0}
+#harvest-complete-preview .st-summary>strong{font-size:30px;letter-spacing:-.6px}
+#harvest-complete-preview .st-review-product{padding:13px}
+#harvest-complete-preview .st-review-product h2{font-size:20px;margin:12px 0 8px}
+#harvest-complete-preview .st-review-product .st-cover{margin-bottom:12px}
+#harvest-complete-preview .st-price{display:block;font-size:26px;font-weight:600;margin:15px 0;letter-spacing:-.5px}
+#harvest-complete-preview .st-review-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--hv-border);font-size:12px}
+#harvest-complete-preview .st-review-meta>span:first-child{color:var(--hv-muted)}
+#harvest-complete-preview .st-chart-card{margin-top:14px}
+#harvest-complete-preview .st-order-heading{text-align:center;margin:10px 0 25px}
+#harvest-complete-preview .st-order-heading h1{font-size:34px;letter-spacing:-1px;margin:12px 0 5px}
+#harvest-complete-preview .st-info-list>div{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:11px 0;font-size:12px;border-bottom:1px solid var(--hv-border)}
+#harvest-complete-preview .st-info-list>div:first-child{padding-top:2px}
+#harvest-complete-preview .st-info-list>div:last-child{padding-bottom:2px;border-bottom:0}
+#harvest-complete-preview .st-info-list>div>span:first-child{color:var(--hv-muted)}
+#harvest-complete-preview .st-info-list strong{font-size:12px;font-weight:500;text-align:right;min-width:0;overflow-wrap:anywhere}
+#harvest-complete-preview .st-timeline{margin:10px 0 23px 7px;padding:0 0 0 20px;border-left:1px solid #46524c}
+#harvest-complete-preview .st-timeline>div{position:relative;padding:0 0 24px}
+#harvest-complete-preview .st-timeline>div:last-child{padding-bottom:0}
+#harvest-complete-preview .st-timeline>div>span:first-child{position:absolute;left:-24px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--hv-sage);box-shadow:0 0 0 4px var(--hv-bg)}
+#harvest-complete-preview .st-timeline strong{font-size:13px}
+#harvest-complete-preview .st-timeline p{margin-top:4px}
+#harvest-complete-preview .st-profile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:15px 0 24px}
+#harvest-complete-preview .st-profile .hv-avatar{width:60px;height:60px;font-size:19px;margin-bottom:5px}
+#harvest-complete-preview .st-profile h2{font-size:20px}
+#harvest-complete-preview .st-coupon{display:flex;align-items:center;gap:11px;padding:14px 12px;text-align:left}
+#harvest-complete-preview .st-coupon-icon{height:42px;width:38px;display:grid;place-items:center;color:var(--hv-sand);border-right:1px dashed #655846;padding-right:11px}
+#harvest-complete-preview .st-coupon-icon>svg{width:23px;height:23px}
+#harvest-complete-preview .st-coupon strong{font-size:13px;letter-spacing:.4px;overflow-wrap:anywhere}
+#harvest-complete-preview .st-community-admin,#harvest-complete-preview .st-community-card{display:flex;align-items:center;gap:12px;text-align:left}
+#harvest-complete-preview .st-community-admin>svg,#harvest-complete-preview .st-community-card>svg{width:17px;height:17px;color:var(--hv-muted)}
+#harvest-complete-preview .st-community-symbol{width:47px;height:49px;flex:none;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#405449,#2c3b33);color:#c2d9c9}
+#harvest-complete-preview .st-community-symbol>svg{width:23px;height:23px;stroke-width:1.5}
+#harvest-complete-preview .st-community-hero{text-align:center;padding:18px 12px 20px;border-radius:16px;background:linear-gradient(150deg,#2c3b33,#22252c);margin-bottom:14px}
+#harvest-complete-preview .st-community-hero>svg{width:32px;height:32px;color:var(--hv-sage);margin-bottom:12px}
+#harvest-complete-preview .st-community-hero h2{font-size:19px;margin-bottom:6px}
+#harvest-complete-preview .st-learning-card{padding:13px;text-align:left}
+#harvest-complete-preview .st-learning-card .st-cover{width:47px;height:51px}
+#harvest-complete-preview .st-learning-card strong{font-size:13px}
+#harvest-complete-preview .st-learning-card .hv-row>svg{width:17px;height:17px;color:var(--hv-muted)}
+#harvest-complete-preview .st-progress{height:4px;border-radius:6px;background:#353c3a;overflow:hidden;margin:15px 0 3px}
+#harvest-complete-preview .st-progress>span{display:block;height:100%;border-radius:6px;background:var(--hv-sage)}
+#harvest-complete-preview .st-detail-intro{padding:4px 1px 20px}
+#harvest-complete-preview .st-detail-intro h1{font-size:24px;line-height:1.35;letter-spacing:-.55px;margin:10px 0 7px}
+#harvest-complete-preview .st-detail-intro>p:not(.hv-muted){font-size:14px;color:#c4c8cf;line-height:1.8;margin-top:12px}
+#harvest-complete-preview .st-lesson-state{width:33px;height:34px;display:grid;place-items:center;border-radius:11px;background:#2c333a;color:var(--hv-blue);flex:none}
+#harvest-complete-preview .st-lesson-state svg{width:16px;height:16px}
+#harvest-complete-preview .st-lesson-state.st-done{background:#2d4237;color:var(--hv-sage)}
+#harvest-complete-preview .st-lesson-overline{font-size:11px;color:var(--hv-sage);letter-spacing:.3px;margin:8px 0 10px}
+#harvest-complete-preview .st-lesson-title{font-size:24px;line-height:1.4;margin:0 0 15px}
+#harvest-complete-preview .st-video{width:100%;max-height:220px;border-radius:12px;background:#111;margin:10px 0}
+#harvest-complete-preview .st-downloaded{color:var(--hv-sage)}
+#harvest-complete-preview .st-paper{background:#e9e5dc;color:#313530;border-radius:13px;padding:23px 21px;box-shadow:0 7px 18px #0002;margin:16px 0}
+#harvest-complete-preview .st-paper .hv-caption{color:#6b7169;letter-spacing:1.2px;font-size:10px}
+#harvest-complete-preview .st-paper h2{font-family:Georgia,serif;font-size:24px;line-height:1.4;margin:17px 0 10px;color:#29372e}
+#harvest-complete-preview .st-paper h3{font-size:13px;margin:25px 0 9px;color:#39493e}
+#harvest-complete-preview .st-paper p{font-family:Georgia,serif;font-size:14px;line-height:1.8;color:#555b50}
+#harvest-complete-preview .st-paper-lines{height:76px;margin-top:18px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 24px,#b8beac66 25px,#b8beac66 26px)}
+#harvest-complete-preview .st-note-grid{display:flex;flex-direction:column;gap:10px}
+#harvest-complete-preview .st-note-card{padding:14px;text-align:left}
+#harvest-complete-preview .st-note-card h3{font-size:15px;margin:7px 0 8px}
+#harvest-complete-preview .st-note-card>p{font-size:12px;color:var(--hv-muted);line-height:1.7;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#harvest-complete-preview .st-note-source{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--hv-sage);padding-top:10px;margin-top:12px;border-top:1px solid var(--hv-border)}
+#harvest-complete-preview .st-note-source svg{width:12px;height:12px}
+#harvest-complete-preview .st-note-toolbar{display:flex;align-items:center;gap:15px;padding:3px 0 9px;border-bottom:1px solid var(--hv-border)}
+#harvest-complete-preview .st-note-toolbar .hv-link{min-width:27px}
+#harvest-complete-preview .st-note-toolbar svg{width:16px;height:16px}
+#harvest-complete-preview .st-note-writing{width:100%;min-height:330px;resize:vertical;background:transparent;border:0;padding:18px 2px;color:#e4e6e4;font-size:15px;line-height:1.9;outline-offset:2px}
+#harvest-complete-preview .st-note-writing::placeholder{color:var(--hv-subtle)}
+#harvest-complete-preview .st-reader-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:1px 0 15px}
+#harvest-complete-preview .st-reader-top .hv-circle{width:34px;height:34px}
+#harvest-complete-preview .st-reading{margin:0 -2px;padding:5px 5px 13px;color:#dfdfdc}
+#harvest-complete-preview .st-reading h2{font-family:Georgia,serif;font-weight:500;font-size:23px;line-height:1.5;margin:15px 0 23px;letter-spacing:-.25px}
+#harvest-complete-preview .st-reading-kicker{font-size:11px;letter-spacing:.8px;color:var(--hv-sage);text-transform:uppercase;margin-top:10px}
+#harvest-complete-preview .st-verses{font-family:Georgia,'Times New Roman',serif;line-height:1.95;font-size:var(--st-reading-size,18px)}
+#harvest-complete-preview .st-verse{font-family:inherit;font-size:inherit;line-height:inherit;letter-spacing:0;display:inline;text-align:left;border-radius:4px;padding:2px 2px 3px;color:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#harvest-complete-preview .st-verse sup{font-family:Inter,sans-serif;font-size:10px;line-height:0;vertical-align:super;color:var(--hv-sage);margin:0 5px 0 3px}
+#harvest-complete-preview .st-verse>svg{height:12px;width:12px;color:var(--hv-sage);margin-left:3px}
+#harvest-complete-preview .st-verse.st-highlight{background:#61744d58}
+#harvest-complete-preview .st-verse.st-verse-selected{background:#49645755;box-shadow:inset 0 -1px 0 #9eb9a3}
+#harvest-complete-preview .st-reading-paper{background:#e9e4d7;color:#3c3d33;border-radius:12px;padding:18px 17px}
+#harvest-complete-preview .st-reading-paper .st-reading-kicker,#harvest-complete-preview .st-reading-paper sup{color:#536a4a}
+#harvest-complete-preview .st-reading-paper .st-translation-credit{color:#747768}
+#harvest-complete-preview .st-reading-paper .st-verse.st-highlight{background:#bdc38f88}
+#harvest-complete-preview .st-reading-paper .st-verse.st-verse-selected{background:#b3c2a68a}
+#harvest-complete-preview .st-translation-credit{font-family:Inter,sans-serif;font-size:10px;line-height:1.6;color:var(--hv-subtle);margin-top:27px;text-align:center}
+#harvest-complete-preview .st-verse-actions{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:5px;background:#2e3630;border:1px solid #4a5e4f;border-radius:13px;padding:7px 12px;box-shadow:0 5px 20px #0004;font-size:11px;color:#c6ddce;margin:13px 0 0;z-index:2}
+#harvest-complete-preview .st-verse-actions .hv-link{min-width:27px;color:#c6ddce}
+#harvest-complete-preview .st-verse-actions .hv-link svg{width:16px;height:16px}
+#harvest-complete-preview .st-reading-next{display:flex;justify-content:space-between;margin:15px 0}
+#harvest-complete-preview .st-reading-size{display:flex;align-items:center;gap:12px;margin:10px 0 21px}
+#harvest-complete-preview .st-reading-size>span{margin-right:auto;font-size:13px}
+#harvest-complete-preview .st-plan{display:flex;flex-direction:column;gap:12px;background:linear-gradient(145deg,#2a3831,#24272d);padding:20px 17px;margin-bottom:17px}
+#harvest-complete-preview .st-plan-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:13px;background:#41584a;color:var(--hv-sage);margin-bottom:4px}
+#harvest-complete-preview .st-plan h2{font-size:22px;font-family:Georgia,serif;font-weight:400}
+#harvest-complete-preview .st-plan .st-progress{margin-top:3px}
+#harvest-complete-preview .st-saved-passage{text-align:left;padding:15px}
+#harvest-complete-preview .st-saved-passage strong{font-size:12px;color:var(--hv-sage)}
+#harvest-complete-preview .st-saved-passage .hx-inline>svg{width:14px;height:14px;color:var(--hv-sage)}
+#harvest-complete-preview .st-saved-passage>p{font-family:Georgia,serif;font-size:16px;line-height:1.8;margin:13px 0}
+#harvest-complete-preview .st-event-row{display:flex;align-items:center;gap:12px;padding:14px;text-align:left}
+#harvest-complete-preview .st-event-row strong{font-size:13px}
+#harvest-complete-preview .st-event-row>svg{width:15px;height:15px;color:var(--hv-muted)}
+#harvest-complete-preview .st-event-hero{height:150px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;background:radial-gradient(ellipse at 50% 80%,#535d47,#2b3e35 55%,#25322f);border-radius:15px;color:#d8dcc8;margin:1px 0 14px}
+#harvest-complete-preview .st-event-hero>svg{width:45px;height:45px;stroke-width:1.2}
+#harvest-complete-preview .st-event-hero>span{font-size:11px;letter-spacing:3px}
+#harvest-complete-preview .st-avatar-stack{display:flex;padding-left:0}
+#harvest-complete-preview .st-avatar-stack .hv-avatar{margin-left:-8px;border:3px solid var(--hv-bg);width:34px;height:34px;font-size:10px}
+#harvest-complete-preview .st-avatar-stack .hv-avatar:first-child{margin-left:0}
+@media(max-width:370px){#harvest-complete-preview .st-cover{width:47px;height:53px}#harvest-complete-preview .st-product-row{gap:9px}#harvest-complete-preview .st-product-card .st-cover{height:86px}#harvest-complete-preview .st-cover.st-cover-large{height:140px}#harvest-complete-preview .st-detail-intro h1{font-size:22px}#harvest-complete-preview .st-coupon{gap:8px}#harvest-complete-preview .st-coupon .hv-tag{font-size:9px}}
+#harvest-complete-preview .st-booking-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 18px}
+#harvest-complete-preview .st-booking-slots .hv-button{min-height:42px;background:#22282c;border-color:#3a444a;color:#bdc6ce}
+#harvest-complete-preview .st-booking-slots .hv-button.st-slot-selected{background:#344b3d;border-color:#718e78;color:#d7e6d9}
+#harvest-complete-preview .st-booking-success{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:20px 0 26px}
+#harvest-complete-preview .st-booking-success>span{display:grid;place-items:center;width:54px;height:54px;border-radius:18px;background:#314c3b;color:#b8d6bd;margin-bottom:7px}
+#harvest-complete-preview .st-booking-success svg{width:26px;height:26px;stroke-width:1.5}
+#harvest-complete-preview .st-booking-success h1{font-size:24px}
+#harvest-complete-preview .st-benefit{display:flex;align-items:flex-start;gap:10px;padding:9px 0;font-size:13px;line-height:1.6}
+#harvest-complete-preview .st-benefit svg{width:16px;height:16px;color:var(--hv-sage);margin-top:2px}
+
+/* Original-file previews stay within the approved mobile content area. */
+#harvest-complete-preview .st-file-loading{display:flex;align-items:center;gap:10px;min-height:100px;padding:20px;color:var(--hv-muted);font-size:12px}
+#harvest-complete-preview .st-file-loading svg{width:20px;height:20px;flex-shrink:0}
+#harvest-complete-preview .st-file-drop-small{padding:19px 14px;margin-top:20px;gap:9px}
+#harvest-complete-preview .st-resource-image{display:block;max-width:100%;max-height:430px;object-fit:contain;border-radius:12px;margin:14px auto;background:#171c20}
+#harvest-complete-preview .st-resource-pdf{width:100%;height:440px;border:1px solid var(--hv-border);border-radius:12px;margin-top:10px;background:#ecebe7}
+#harvest-complete-preview .st-resource-text{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:13px;line-height:1.65;padding:20px 17px;background:#e9e7dc;color:#363a36;border-radius:13px;margin:14px 0}
+#harvest-complete-preview .st-coupon-entry{display:flex;align-items:flex-end;gap:9px;margin-top:16px}
+#harvest-complete-preview .st-coupon-entry .hv-field{flex:1;min-width:0;margin:0}
+#harvest-complete-preview .st-coupon-entry>.hv-button{margin-bottom:1px;min-height:43px}
+#harvest-complete-preview .st-info-list small{display:block;font-size:10px;margin-top:3px}
+#harvest-complete-preview .st-booking-slots button:disabled{opacity:.35;cursor:default;text-decoration:line-through}

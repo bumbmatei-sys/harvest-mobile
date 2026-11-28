@@ -1,0 +1,667 @@
+<div id="harvest-refined-preview" class="viz-dotted-background">
+  <div class="hv-phone" aria-label="Harvest mobile interactive prototype">
+    <div class="hv-status"><span>9:41</span><span class="hv-status-icons"><i data-lucide="signal" aria-hidden="true"></i><i data-lucide="wifi" aria-hidden="true"></i><i data-lucide="battery-full" aria-hidden="true"></i></span></div>
+    <header class="hv-header"></header>
+    <main class="hv-body" id="hv-screen"></main>
+    <div class="hv-bottom"></div>
+    <div class="hv-modal-host"></div>
+    <div class="hv-toast" role="status" aria-live="polite" hidden></div>
+    <div class="hv-home-indicator" aria-hidden="true"><span></span></div>
+  </div>
+</div>
+<style>
+#harvest-refined-preview{width:100%;padding:10px 0;background-color:transparent;color-scheme:dark;--hv-bg:#16181b;--hv-surface:#222427;--hv-elevated:#292b2f;--hv-selected:#373a3e;--hv-border:#32353a;--hv-fg:#f0f0f2;--hv-muted:#a2a4aa;--hv-subtle:#787c84;--hv-sage:#a3c8b5;--hv-blue:#a6c1d8;--hv-violet:#c0afd6;--hv-sand:#d5bd9d;--hv-rose:#d8a6ab}
+#harvest-refined-preview .hv-phone{box-sizing:border-box;position:relative;isolation:isolate;display:flex;flex-direction:column;width:100%;max-width:398px;height:804px;margin:0 auto;overflow:hidden;background:var(--hv-bg);border:1px solid #3a3d42;border-radius:30px;box-shadow:0 16px 42px #00000026;color:var(--hv-fg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.5;letter-spacing:-.15px;text-align:left}
+#harvest-refined-preview .hv-phone *{box-sizing:border-box}
+#harvest-refined-preview button,#harvest-refined-preview input,#harvest-refined-preview textarea,#harvest-refined-preview select{font:inherit;color:inherit;letter-spacing:inherit}
+#harvest-refined-preview button{border:0;background:none;padding:0;text-align:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#harvest-refined-preview button:disabled{opacity:.4;cursor:not-allowed}
+#harvest-refined-preview button:focus-visible,#harvest-refined-preview input:focus-visible,#harvest-refined-preview select:focus-visible,#harvest-refined-preview textarea:focus-visible{outline:2px solid var(--hv-sage);outline-offset:3px}
+#harvest-refined-preview svg{flex-shrink:0;vertical-align:middle}
+#harvest-refined-preview [hidden]{display:none!important}
+#harvest-refined-preview h1,#harvest-refined-preview h2,#harvest-refined-preview h3,#harvest-refined-preview p{padding:0;margin:0;color:inherit}
+#harvest-refined-preview h1{font-size:22px;line-height:1.3;font-weight:600;letter-spacing:-.5px}
+#harvest-refined-preview h2{font-size:17px;line-height:1.4;font-weight:600}
+#harvest-refined-preview h3{font-size:14px;line-height:1.45;font-weight:550}
+#harvest-refined-preview strong{font-weight:550}
+#harvest-refined-preview .hv-status{height:37px;min-height:37px;display:flex;align-items:center;justify-content:space-between;padding:5px 22px 0;font-size:12px;font-weight:600;letter-spacing:.1px}
+#harvest-refined-preview .hv-status-icons{display:flex;gap:5px;align-items:center}
+#harvest-refined-preview .hv-status-icons svg{width:14px;height:14px;stroke-width:1.8}
+#harvest-refined-preview .hv-status-icons svg:last-child{width:22px;height:18px}
+#harvest-refined-preview .hv-header{flex:none;padding:8px 14px 12px;background:var(--hv-bg);z-index:3}
+#harvest-refined-preview .hv-headrow{display:flex;gap:9px;align-items:center;min-width:0;min-height:40px}
+#harvest-refined-preview .hv-circle{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:50%;background:var(--hv-surface);border:1px solid #303238;color:#e5e6e9}
+#harvest-refined-preview .hv-circle svg{width:18px;height:18px;stroke-width:1.65}
+#harvest-refined-preview .hv-brand{background:#2b3c34;border-color:#43594b;color:#c3dbca}
+#harvest-refined-preview .hv-primary{min-width:0;display:flex;flex:1;background:var(--hv-surface);padding:4px;border-radius:30px;overflow:auto;scrollbar-width:none}
+#harvest-refined-preview .hv-primary button{flex:1;white-space:nowrap;text-align:center;border-radius:25px;min-height:32px;padding:5px 10px;font-size:12px;font-weight:500;color:var(--hv-muted)}
+#harvest-refined-preview .hv-primary button.hv-on{color:var(--hv-fg);background:var(--hv-selected)}
+#harvest-refined-preview .hv-secondary-wrap{display:flex;justify-content:center;min-width:0;margin-top:12px}
+#harvest-refined-preview .hv-secondary{display:flex;gap:3px;max-width:100%;width:max-content;padding:4px;overflow-x:auto;scrollbar-width:none;background:var(--hv-surface);border:1px solid #292c30;border-radius:28px}
+#harvest-refined-preview .hv-secondary button{display:flex;align-items:center;gap:6px;flex-shrink:0;white-space:nowrap;font-size:12px;font-weight:500;min-height:32px;padding:6px 10px;border-radius:24px;color:var(--hv-muted)}
+#harvest-refined-preview .hv-secondary button.hv-on{background:var(--hv-selected);color:var(--hv-fg)}
+#harvest-refined-preview .hv-secondary svg{width:15px;height:15px;stroke-width:1.7;color:var(--pill-color,var(--hv-sage))}
+#harvest-refined-preview .hv-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:4px 15px 94px;position:relative}
+#harvest-refined-preview .hv-body::-webkit-scrollbar,#harvest-refined-preview .hv-secondary::-webkit-scrollbar,#harvest-refined-preview .hv-primary::-webkit-scrollbar{display:none}
+#harvest-refined-preview .hv-body.hv-editor-body{padding-top:8px;padding-bottom:20px}
+#harvest-refined-preview .hv-row{display:flex;align-items:center;gap:10px;min-width:0}
+#harvest-refined-preview .hv-between{justify-content:space-between}
+#harvest-refined-preview .hv-grow{flex:1;min-width:0}
+#harvest-refined-preview .hv-column{display:flex;flex-direction:column;gap:3px}
+#harvest-refined-preview .hv-card{background:var(--hv-surface);border:1px solid var(--hv-border);border-radius:16px;padding:14px;overflow:hidden}
+#harvest-refined-preview .hv-stack{display:flex;flex-direction:column;gap:10px}
+#harvest-refined-preview .hv-muted{color:var(--hv-muted);font-size:12px;line-height:1.5}
+#harvest-refined-preview .hv-caption{font-size:11px;color:var(--hv-subtle)}
+#harvest-refined-preview .hv-section{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:21px 0 10px;min-height:24px;font-size:12px;color:var(--hv-muted)}
+#harvest-refined-preview .hv-section:first-child{margin-top:2px}
+#harvest-refined-preview .hv-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px;font-size:12px;color:var(--hv-muted);white-space:nowrap}
+#harvest-refined-preview .hv-link svg{width:14px;height:14px}
+#harvest-refined-preview .hv-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:11px;padding:9px 12px;min-height:38px;background:#2d3035;border:1px solid #383b40;font-size:12px;font-weight:500;white-space:nowrap}
+#harvest-refined-preview .hv-button svg{width:16px;height:16px;stroke-width:1.7}
+#harvest-refined-preview .hv-white{background:#eeefed;border-color:#eeefed;color:#24272a;border-radius:24px;font-weight:600}
+#harvest-refined-preview .hv-full{width:100%}
+#harvest-refined-preview .hv-transparent{background:transparent;border-color:transparent}
+#harvest-refined-preview .hv-compose-prompt{display:flex;align-items:center;gap:10px;width:100%;font-size:15px;font-weight:400;color:#adafb5;padding:3px 0 19px}
+#harvest-refined-preview .hv-compose-prompt svg{width:19px;height:19px;color:#a8abb2}
+#harvest-refined-preview .hv-compose-controls{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#harvest-refined-preview [data-action="schedule-picker"]{min-width:0;max-width:70%}
+#harvest-refined-preview [data-action="schedule-picker"] .hv-schedule-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#harvest-refined-preview .hv-compose-controls>[data-action="schedule-picker"]{flex:1}
+#harvest-refined-preview .hv-compose-controls>.hv-white{flex-shrink:0}
+#harvest-refined-preview .hv-platforms-mini{display:flex;gap:8px;align-items:center;color:#b3b6bc;min-width:0}
+#harvest-refined-preview .hv-platforms-mini svg{width:14px;height:14px;stroke-width:1.6}
+#harvest-refined-preview .hv-social-mark{width:15px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;line-height:1;font-weight:550;flex-shrink:0}
+#harvest-refined-preview .hv-draft{padding:0}
+#harvest-refined-preview .hv-draft-main{display:block;width:100%;padding:13px 14px 12px}
+#harvest-refined-preview .hv-draft-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:#aaadb4;font-size:11px;font-weight:500}
+#harvest-refined-preview .hv-draft-copy{font-size:14px;line-height:1.55;color:#edeef1;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#harvest-refined-preview .hv-tag{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;border-radius:6px;background:#2c2f34;padding:3px 7px;font-size:10px;color:#b3b6bf;font-weight:500}
+#harvest-refined-preview .hv-tag.hv-good{color:#b7d1c2;background:#2c3a33}
+#harvest-refined-preview .hv-tag.hv-warning{color:#ddb3b7;background:#462e36}
+#harvest-refined-preview .hv-tag.hv-info{color:#b7c8dd;background:#2b3544}
+#harvest-refined-preview .hv-draft-error{display:flex;align-items:center;gap:9px;border-top:1px solid #403139;padding:10px 14px;color:#c98a97;font-size:11px;line-height:1.45}
+#harvest-refined-preview .hv-draft-error button{font-size:11px;margin-left:auto;color:#adb0b5;min-height:28px}
+#harvest-refined-preview .hv-draft-error svg{width:14px;height:14px;align-self:flex-start;margin-top:2px}
+#harvest-refined-preview .hv-thumb{display:grid;place-items:center;width:38px;height:43px;flex-shrink:0;border-radius:7px;background:linear-gradient(145deg,#4c5f4d,#25342c);color:#d4dfcd;overflow:hidden}
+#harvest-refined-preview .hv-thumb svg{width:20px;height:20px}
+#harvest-refined-preview .hv-bottom{z-index:5;flex:none;position:relative;padding:8px 13px 4px;background:var(--hv-bg)}
+#harvest-refined-preview .hv-nav{display:flex;align-items:center;border-radius:40px;border:1px solid #484b50;background:#232528;box-shadow:0 -3px 22px #10111422;padding:4px;min-height:62px}
+#harvest-refined-preview .hv-nav button{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;gap:4px;padding:9px 1px 7px;border-radius:30px;font-size:10px;line-height:1.3;font-weight:500;color:#b6b9c0;letter-spacing:0}
+#harvest-refined-preview .hv-nav button.hv-on{background:#383c41;color:#fff}
+#harvest-refined-preview .hv-nav svg{width:20px;height:20px;stroke-width:1.65}
+#harvest-refined-preview .hv-fab{position:absolute;bottom:87px;right:20px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#555a60,#41464d);border:1px solid #81868d;box-shadow:0 2px 7px #0004,inset 0 1px 1px #c1c5c72b;color:#f7f8f9}
+#harvest-refined-preview .hv-fab svg{width:24px;height:24px;stroke-width:1.7}
+#harvest-refined-preview .hv-home-indicator{height:15px;min-height:15px;background:var(--hv-bg);display:flex;justify-content:center;align-items:center;z-index:5}
+#harvest-refined-preview .hv-home-indicator span{width:94px;height:4px;border-radius:8px;background:#6c7078}
+#harvest-refined-preview .hv-screen-title{flex:1;text-align:center;font-size:14px;font-weight:550}
+#harvest-refined-preview .hv-chiprow{display:flex;align-items:center;gap:7px;overflow:auto;scrollbar-width:none;padding:3px 0}
+#harvest-refined-preview .hv-chip{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;min-height:32px;border-radius:11px;border:1px solid #34373d;padding:6px 11px;background:#222529;font-size:12px;color:#a9adb5;white-space:nowrap}
+#harvest-refined-preview .hv-chip.hv-on{background:#383b40;border-color:#555961;color:#f2f2f3}
+#harvest-refined-preview .hv-chip svg{width:15px;height:15px}
+#harvest-refined-preview .hv-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#harvest-refined-preview .hv-metric{padding:13px 13px 10px;display:flex;flex-direction:column;gap:4px;text-align:left}
+#harvest-refined-preview .hv-value{font-size:27px;line-height:1.25;letter-spacing:-.7px;font-weight:600;font-variant-numeric:tabular-nums}
+#harvest-refined-preview .hv-up{color:var(--hv-sage);font-size:11px}
+#harvest-refined-preview .hv-line-chart{display:block;width:100%;height:126px;overflow:visible;margin:15px 0 7px}
+#harvest-refined-preview .hv-sparkline{width:100%;height:30px;display:block;margin-top:6px}
+#harvest-refined-preview .hv-list{padding:0}
+#harvest-refined-preview .hv-list-row{display:flex;align-items:center;gap:11px;padding:13px 14px;width:100%;min-height:54px;text-align:left;border-bottom:1px solid #313439}
+#harvest-refined-preview .hv-list-row:last-child{border-bottom:0}
+#harvest-refined-preview .hv-list-row>svg{width:18px;height:18px;color:var(--hv-muted)}
+#harvest-refined-preview .hv-list-row .hv-chevron{width:14px;height:14px;margin-left:auto;color:#777b83}
+#harvest-refined-preview .hv-date-block{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:43px;height:47px;background:#30343b;border:1px solid #414650;border-radius:11px;font-size:17px;line-height:1.25}
+#harvest-refined-preview .hv-date-block small{font-size:9px;color:var(--hv-muted);letter-spacing:.7px}
+#harvest-refined-preview .hv-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 18px;gap:12px}
+#harvest-refined-preview .hv-empty-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:#2e333b;color:var(--hv-blue)}
+#harvest-refined-preview .hv-empty-icon svg{width:23px;height:23px}
+#harvest-refined-preview .hv-field{display:flex;flex-direction:column;gap:7px;margin:14px 0}
+#harvest-refined-preview .hv-field label{font-size:12px;color:var(--hv-muted)}
+#harvest-refined-preview .hv-input{width:100%;min-width:0;min-height:42px;background:#202328;border:1px solid #373b43;border-radius:11px;padding:10px 12px;outline-offset:2px;font-size:14px}
+#harvest-refined-preview .hv-input::placeholder{color:#7f848e}
+#harvest-refined-preview textarea.hv-input{resize:vertical;min-height:110px}
+#harvest-refined-preview .hv-field-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#harvest-refined-preview .hv-switch{width:39px;height:24px;border:0;border-radius:20px;background:#4c5057;position:relative;flex-shrink:0}
+#harvest-refined-preview .hv-switch:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fafafa;transition:transform .15s}
+#harvest-refined-preview .hv-switch[aria-checked="true"]{background:#74a68e}
+#harvest-refined-preview .hv-switch[aria-checked="true"]:after{transform:translateX(15px)}
+#harvest-refined-preview .hv-avatar{display:grid;place-items:center;flex-shrink:0;width:37px;height:37px;border-radius:50%;background:#34423c;color:#b6d0c0;font-size:12px;font-weight:550;border:1px solid #4c5d52}
+#harvest-refined-preview .hv-avatar.hv-lavender{background:#383647;border-color:#514b67;color:#ccc1e0}
+#harvest-refined-preview .hv-community-row{display:flex;gap:19px;overflow:auto;scrollbar-width:none;padding:3px 0 5px}
+#harvest-refined-preview .hv-community-shortcut{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:79px;max-width:94px;text-align:center;font-size:11px;color:#c6c8cd}
+#harvest-refined-preview .hv-community-shortcut .hv-cover-icon{width:56px;height:56px;display:grid;place-items:center;border-radius:18px;background:#35493d;border:1px solid #58674b;color:#cad4b8}
+#harvest-refined-preview .hv-cover-icon svg{width:25px;height:25px;stroke-width:1.5}
+#harvest-refined-preview .hv-community-shortcut:nth-child(2) .hv-cover-icon{background:#3b3a50;border-color:#514e6b;color:#c7bddb}
+#harvest-refined-preview .hv-community-shortcut:nth-child(3) .hv-cover-icon{background:#433a31;border-color:#67503e;color:#d7bfa3}
+#harvest-refined-preview .hv-check{width:18px;height:18px;accent-color:#8eb49e;flex-shrink:0;margin:0}
+#harvest-refined-preview .hv-badge-dot{width:5px;height:5px;background:var(--hv-sage);border-radius:50%;flex-shrink:0}
+#harvest-refined-preview .hv-editor-top{padding-bottom:8px}
+#harvest-refined-preview .hv-accounts-tabs{display:flex;align-items:center;gap:7px;overflow:auto;scrollbar-width:none;margin-top:15px;padding:0 0 2px}
+#harvest-refined-preview .hv-account-tab{display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 11px;min-height:34px;flex-shrink:0;background:#23262b;border:1px solid #32363d;border-radius:25px;color:#a3a8b0;font-size:11px;position:relative}
+#harvest-refined-preview .hv-account-tab.hv-on{background:#3a3e44;border-color:#696f77;color:#fff}
+#harvest-refined-preview .hv-account-tab svg{width:15px;height:15px}
+#harvest-refined-preview .hv-account-tab .hv-custom-dot{width:4px;height:4px;background:var(--hv-sage);border-radius:50%;position:absolute;bottom:3px;left:50%}
+#harvest-refined-preview .hv-account-person{display:flex;align-items:center;gap:10px;margin:4px 0 20px}
+#harvest-refined-preview .hv-post-text{width:100%;resize:none;outline:none;border:0;background:transparent;color:#e7e9ed;min-height:185px;font-size:16px;line-height:1.7;padding:0 0 10px;font-weight:400;letter-spacing:-.3px}
+#harvest-refined-preview .hv-post-text::placeholder{color:#7c818b}
+#harvest-refined-preview .hv-post-text:focus-visible{outline:0;box-shadow:0 1px 0 #758e7b}
+#harvest-refined-preview .hv-thread-part{padding:0 0 18px;margin-bottom:18px;border-bottom:1px solid #2c3035}
+#harvest-refined-preview .hv-thread-part:last-of-type{border-bottom:0}
+#harvest-refined-preview .hv-thread-part .hv-post-text{min-height:105px}
+#harvest-refined-preview .hv-thread-number{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;color:var(--hv-muted);font-size:11px}
+#harvest-refined-preview .hv-thread-number button{width:28px;height:28px;display:grid;place-items:center}
+#harvest-refined-preview .hv-thread-number svg{width:15px;height:15px}
+#harvest-refined-preview .hv-platform-editor{padding:15px;border:1px solid #353940;border-radius:16px;background:#22252a;margin-top:4px}
+#harvest-refined-preview .hv-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;border-top:1px solid #30343a;padding:8px 3px;margin:0}
+#harvest-refined-preview .hv-toolbar-actions{display:flex;gap:5px;align-items:center}
+#harvest-refined-preview .hv-toolbar-actions button{width:37px;height:37px;display:grid;place-items:center;color:#b4bac4;border-radius:11px}
+#harvest-refined-preview .hv-toolbar-actions svg{width:20px;height:20px;stroke-width:1.7}
+#harvest-refined-preview .hv-editor-bottom{padding:0 15px;background:var(--hv-bg)}
+#harvest-refined-preview .hv-editor-status{display:flex;justify-content:space-between;align-items:center;padding-bottom:5px;font-size:10px;color:var(--hv-subtle)}
+#harvest-refined-preview .hv-attachment{display:flex;gap:10px;align-items:center;margin:10px 0;padding:11px;background:#262a30;border:1px solid #3a4048;border-radius:12px;min-width:0}
+#harvest-refined-preview .hv-attachment img{width:44px;height:44px;object-fit:cover;border-radius:6px}
+#harvest-refined-preview .hv-attachment-name{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#harvest-refined-preview .hv-sheet-shade{position:absolute;inset:0;z-index:20;background:#030509a3;display:flex;align-items:flex-end;padding-top:42px;backdrop-filter:blur(3px)}
+#harvest-refined-preview .hv-sheet{display:flex;flex-direction:column;max-height:100%;width:100%;border:1px solid #464a51;border-bottom:0;background:#202226;box-shadow:0 -15px 60px #0007;border-radius:25px 25px 0 0;overflow:hidden;animation:hv-open .16s ease-out;padding-bottom:15px}
+#harvest-refined-preview .hv-sheet-handle{width:32px;height:4px;border-radius:9px;background:#5a5e67;margin:9px auto 11px;flex-shrink:0}
+#harvest-refined-preview .hv-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 17px 12px;min-height:38px;flex-shrink:0}
+#harvest-refined-preview .hv-sheet-title{font-size:16px;font-weight:550;flex:1}
+#harvest-refined-preview .hv-sheet-head .hv-circle{width:31px;height:31px;background:#2e3239;border:0}
+#harvest-refined-preview .hv-sheet-head .hv-circle svg{width:16px;height:16px}
+#harvest-refined-preview .hv-sheet-body{padding:0 17px 8px;overflow-y:auto;scrollbar-width:none;min-height:0}
+#harvest-refined-preview .hv-sheet-footer{padding:12px 17px 0;border-top:1px solid #34373d;margin-top:9px;flex-shrink:0}
+#harvest-refined-preview .hv-sheet-footer .hv-button{min-height:42px}
+#harvest-refined-preview .hv-sheet .hv-card{background:#24272c}
+#harvest-refined-preview .hv-sheet .hv-section{margin-top:18px}
+#harvest-refined-preview .hv-select-row{display:flex;align-items:center;gap:11px;min-height:56px;padding:11px 2px;border-bottom:1px solid #32363c;width:100%;text-align:left}
+#harvest-refined-preview .hv-select-row:last-child{border:0}
+#harvest-refined-preview .hv-select-row>svg{width:18px;height:18px;color:#b8bfcc}
+#harvest-refined-preview .hv-select-row .hv-select-check{width:18px;height:18px;border:1px solid #656b74;border-radius:50%;flex-shrink:0;display:grid;place-items:center;color:#d8ede0}
+#harvest-refined-preview .hv-select-row.hv-chosen .hv-select-check{background:#54816a;border-color:#66977c}
+#harvest-refined-preview .hv-select-check svg{width:12px;height:12px}
+#harvest-refined-preview .hv-weekdays{display:flex;gap:5px;margin-top:12px}
+#harvest-refined-preview .hv-day{display:grid;place-items:center;flex:1;min-width:0;height:31px;font-size:11px;background:#30343a;border:1px solid #3b4046;border-radius:7px;color:#a7acb6}
+#harvest-refined-preview .hv-day.hv-on{background:#e0e2df;border-color:#e0e2df;color:#262a2d}
+#harvest-refined-preview .hv-slot{padding:12px 0;border-bottom:1px solid #32363c}
+#harvest-refined-preview .hv-slot:last-child{border-bottom:0}
+#harvest-refined-preview .hv-slot input[type="time"]{background:#2b2f35;border:1px solid #3b4048;border-radius:8px;padding:5px 8px;width:112px;font-size:12px;min-height:34px}
+#harvest-refined-preview .hv-slot .hv-remove{color:var(--hv-muted);width:30px;height:30px;display:grid;place-items:center}
+#harvest-refined-preview .hv-slot .hv-remove svg{width:15px;height:15px}
+#harvest-refined-preview .hv-error{margin:10px 0;padding:10px 12px;border-radius:10px;background:#4a2c35;border:1px solid #72434d;color:#edbcc4;font-size:12px;line-height:1.5}
+#harvest-refined-preview .hv-toast{position:absolute;bottom:104px;left:17px;right:17px;z-index:50;border:1px solid #505a55;background:#303c35;color:#e8f0ea;font-size:12px;border-radius:12px;padding:12px 14px;box-shadow:0 5px 25px #0005}
+#harvest-refined-preview .hv-toast svg{width:15px;height:15px;margin-right:7px;color:var(--hv-sage)}
+#harvest-refined-preview .hv-searchbox{position:relative;margin:4px 0 16px}
+#harvest-refined-preview .hv-searchbox input{padding-left:39px;font-size:14px}
+#harvest-refined-preview .hv-searchbox>svg{position:absolute;left:13px;top:13px;width:17px;height:17px;color:#9ba2ae}
+#harvest-refined-preview .hv-result{width:100%;display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #2f3339;min-height:58px}
+#harvest-refined-preview .hv-result>svg{width:18px;height:18px;color:#b1c4b7}
+#harvest-refined-preview .hv-cover{height:125px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#405246,#26342c);color:#d8e4cd}
+#harvest-refined-preview .hv-cover svg{width:39px;height:39px;stroke-width:1.1}
+#harvest-refined-preview .hv-ai-orb{width:66px;height:66px;border-radius:50%;margin:26px auto 18px;background:radial-gradient(circle at 25% 20%,#c4d0c4,#6d8575 28%,#40494a 55%,#2c313e 80%);box-shadow:inset 0 0 12px #c2cbb24d,0 8px 34px #94ba9b11;display:grid;place-items:center;color:#d6e0d5}
+#harvest-refined-preview .hv-message{padding:11px 13px;border-radius:15px;background:#2c3932;margin:10px 0 10px 28px;font-size:13px;white-space:pre-wrap}
+#harvest-refined-preview .hv-ai-input{display:flex;align-items:center;gap:8px;background:#25282d;border:1px solid #41464d;padding:8px 10px;border-radius:30px;margin-top:18px}
+#harvest-refined-preview .hv-ai-input input{width:100%;min-width:0;border:0;background:transparent;font-size:14px;outline:none;padding:5px}
+#harvest-refined-preview .hv-ai-input button{display:grid;place-items:center;min-width:31px;height:31px;border-radius:50%;background:#e7e9e5;color:#272c2c}
+#harvest-refined-preview .hv-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@keyframes hv-open{from{transform:translateY(15px);opacity:.6}to{transform:translateY(0);opacity:1}}
+@media(max-width:370px){#harvest-refined-preview .hv-phone{border-radius:22px;height:780px}#harvest-refined-preview .hv-header{padding-left:11px;padding-right:11px}#harvest-refined-preview .hv-body{padding-left:12px;padding-right:12px}#harvest-refined-preview .hv-headrow{gap:6px}#harvest-refined-preview .hv-primary button{padding:5px 7px;font-size:11px}#harvest-refined-preview .hv-compose-controls{gap:7px}#harvest-refined-preview .hv-compose-controls .hv-platforms-mini{gap:5px}#harvest-refined-preview .hv-compose-controls .hv-platforms-mini>:nth-child(n+3){display:none}#harvest-refined-preview .hv-button{padding:9px 10px}#harvest-refined-preview .hv-secondary button{padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){#harvest-refined-preview *{animation:none!important;transition:none!important}}
+</style>
+<script>
+(() => {
+'use strict';
+const root=document.getElementById('harvest-refined-preview');
+const phone=root.querySelector('.hv-phone'), header=root.querySelector('.hv-header'), body=root.querySelector('.hv-body'), bottom=root.querySelector('.hv-bottom'), modalHost=root.querySelector('.hv-modal-host');
+const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=v=>JSON.parse(JSON.stringify(v));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const icon=(name,cls='')=>`<i data-lucide="${escape(name)}" aria-hidden="true"${cls?` class="${cls}"`:''}></i>`;
+const button=(label,action,value='',cls='hv-button',attrs='')=>`<button type="button" class="${cls} cursor-interaction" data-action="${action}" data-value="${escape(value)}" ${attrs}>${label}</button>`;
+const circle=(ico,action,label,value='',extra='')=>button(icon(ico),action,value,'hv-circle '+extra,`aria-label="${escape(label)}"`);
+const link=(label,action,value='')=>button(escape(label)+icon('arrow-right'),action,value,'hv-link');
+const section=(label,action='',value='',actionLabel='See all')=>`<div class="hv-section"><span>${escape(label)}</span>${action?link(actionLabel,action,value):''}</div>`;
+const avatar=(text='MB',cls='')=>`<span class="hv-avatar ${cls}">${escape(text)}</span>`;
+const empty=(ico,title,text,action='',label='')=>`<div class="hv-empty"><span class="hv-empty-icon">${icon(ico)}</span><h3>${escape(title)}</h3><p class="hv-muted">${escape(text)}</p>${action?button(escape(label),action,'','hv-button hv-white'):''}</div>`;
+const platforms=[
+ {id:'facebook',name:'Facebook',icon:'flag',limit:63206},
+ {id:'instagram',name:'Instagram',icon:'camera',limit:2200},
+ {id:'substack',name:'Substack',icon:'book-marked',limit:5000},
+ {id:'threads',name:'Threads',icon:'at-sign',limit:500},
+ {id:'x',name:'X',icon:'',limit:280},
+ {id:'youtube',name:'YouTube',icon:'circle-play',limit:5000},
+ {id:'linkedin',name:'LinkedIn',icon:'briefcase-business',limit:3000},
+ {id:'tiktok',name:'TikTok',icon:'music-2',limit:2200}
+];
+const platform=id=>platforms.find(p=>p.id===id);
+const social=id=>['x','facebook','linkedin'].includes(id)?`<span class="hv-social-mark" aria-label="${platform(id).name}">${{x:'𝕏',facebook:'f',linkedin:'in'}[id]}</span>`:icon(platform(id)?.icon||'globe');
+const accountMarks=ids=>`<div class="hv-platforms-mini" aria-label="${escape(ids.map(x=>platform(x)?.name).join(', '))}">${ids.map(social).join('')}</div>`;
+const iconMap={Home:'house',People:'users-round',AI:'sparkles',Publish:'send',Store:'shopping-bag',Dashboard:'layout-dashboard',Scheduled:'calendar-days',Analytics:'chart-no-axes-combined',Inbox:'inbox','Auto DM':'message-circle-reply',Ads:'target',Discover:'compass',Activity:'activity',Mail:'mail',Calendar:'calendar',Tasks:'list-checks',Documents:'file-text',Sheets:'sheet',Files:'cloud',Profile:'landmark',Volunteers:'hand-heart',Livestream:'radio',Campaigns:'flag',Events:'calendar-check',Contacts:'contact-round',Companies:'building-2',Pipelines:'columns-3',Reports:'chart-column',Forms:'text-cursor-input',Imports:'file-up','QR & Links':'qr-code',Responses:'clipboard-list','Follow-up':'heart-handshake',Donations:'gift',Fundraising:'piggy-bank',Pledges:'handshake',Donors:'users-round',Funds:'wallet','Giving page':'badge-dollar-sign',Methods:'banknote',Automations:'zap',Audience:'contact',Sender:'shield-check',Links:'link-2',Articles:'newspaper',Builder:'panels-top-left',Products:'package',Orders:'receipt',Customers:'users',Coupons:'ticket-percent',Communities:'messages-square',Members:'contact-round',Moderation:'shield-check',Settings:'settings',All:'layout-grid',Courses:'book-open',Downloads:'download',Revenue:'chart-line',Sales:'chart-column',Chat:'message-circle',Forum:'panels-top-left',Messages:'send'};
+const navs={
+ Home:{Overview:['Dashboard','Activity'],Office:['Dashboard','Mail','Calendar','Tasks','Documents','Sheets','Files'],Ministry:['Dashboard','Profile','Volunteers','Livestream','Campaigns','Events']},
+ People:{CRM:['Dashboard','Contacts','Companies','Pipelines','Reports','Forms','Imports'],Connect:['Dashboard','QR & Links','Responses','Forms','Follow-up'],Giving:['Dashboard','Donations','Fundraising','Pledges','Donors','Funds','Giving page','Methods']},
+ AI:{Assistant:['Chat']},
+ Publish:{Social:['Publish','Scheduled','Analytics','Inbox','Auto DM','Ads','Discover','Dashboard'],Newsletter:['Dashboard','Campaigns','Automations','Audience','Forms','Analytics','Sender'],Website:['Dashboard','Links','Articles','Builder']},
+ Store:{Selling:['Dashboard','Products','Orders','Customers','Coupons','Communities','Settings'],'Your access':['All','Communities','Courses','Downloads'],Analytics:['Revenue','Sales','Customers']}
+};
+const communities=[{id:'harvest',name:'Harvest',full:'Harvest Community',members:148,icon:'sprout'},{id:'prayer',name:'Prayer Room',full:'Prayer Room',members:48,icon:'heart-handshake'},{id:'discipleship',name:'Discipleship',full:'Discipleship',members:32,icon:'book-open'}];
+const sampleRecords={Mail:[['Daniel Pop','Partnership update','12 min'],['Ministry team','Sunday preparation','34 min']],Calendar:[['Team prayer','Tomorrow · 09:00',''],['Leadership meeting','Mon, Nov 30 · 14:30','']],Documents:[['Ministry vision 2027','Edited 2 hours ago',''],['November report','Edited yesterday','']],Sheets:[['Ministry budget','Updated today','']],Files:[['Sunday gathering photos','24 photos · Today','']],Contacts:[['Andrei Pop','New contact','AP'],['Maria Ionescu','Partner','MI'],['Daniel Stan','Volunteer','DS']],Companies:[['Hope Church','Partner ministry','HC'],['Mission Collective','Organisation','MC']],Pipelines:[['New partners','5 people',''],['In conversation','7 people','']],Volunteers:[['Welcome team','6 volunteers',''],['Worship team','8 volunteers','']],Campaigns:[['Christmas outreach','Active · Dec 2026',''],['November ministry update','Draft','']],Donations:[['Monthly partnership','Today · General fund','€250'],['Missions fund','Yesterday','€100']],Fundraising:[['Winter outreach','64% of goal reached','']],Events:[['Sunday gathering','Dec 6 · 18:00','']],Audience:[['Ministry newsletter','840 subscribers','']],Articles:[['Faith in everyday life','Draft',''],['November reflections','Published','']],Products:[['Bible study guide','Digital download · Published','€19'],['Foundations of faith','Course · Draft','€49']],Orders:[['Bible study guide','Maria Ionescu · Today','€19'],['Foundations of faith','Daniel Pop · Yesterday','€49']],Customers:[['Maria Ionescu','2 purchases','MI'],['Daniel Pop','1 purchase','DP']],Coupons:[['WELCOME20','20% off · Active','']],Activity:[['New contact added','Andrei Pop · 12 min ago',''],['Donation received','Monthly partner · Today','€250']]};
+const seedPost=(id,text,selected,extra={})=>({id,shared:[text],custom:{},selected,media:[],title:'',firstComment:'',madeWithAI:false,autoRepost:false,commentOn:false,date:'Today · 18:56',...extra});
+const state={
+ nav:'Publish',primary:'Social',secondary:'Publish',page:'main',overlay:null,previousFocus:null,
+ activeSchedule:'default',
+ schedules:[{id:'default',name:'Default schedule',timezone:'Europe/Berlin',natural:true,accounts:['facebook','instagram','substack','threads','x'],slots:[{time:'09:00',days:[1,2,3,4,5]},{time:'18:30',days:[1,2,3,4,5,6,0]}]},{id:'video',name:'Short-form video',timezone:'Europe/Berlin',natural:false,accounts:['instagram','youtube'],slots:[{time:'17:00',days:[1,3,5]}]}],
+ connected:['facebook','instagram','substack','threads','x','youtube'],
+ drafts:[seedPost('draft1','Small acts of faithfulness make a difference. How can we serve someone today?',['facebook','instagram','threads','x']),seedPost('draft2','Start your day with prayer and the Word. A fresh start can begin with one small step.',['substack'],{date:'Today · 18:54',error:'Your account needs attention before this post can be published.'}),seedPost('draft3','Three ways to encourage your community this week.',['facebook','instagram','threads'],{date:'Yesterday · 19:54'})],
+ queued:[],sent:[seedPost('sent1','A new week to grow in faith and serve others.',['instagram','facebook'],{date:'Nov 27 · 18:30'}),seedPost('sent2','You are not walking this journey alone.',['threads','x'],{date:'Nov 26 · 09:00'})],
+ edit:null,editorPlatform:'shared',allDrafts:false,analyticsPlatform:'all',range:'30',settingsDraft:null,
+ notificationsRead:false,notificationsAll:false,tasks:[false,false,true],globalQuery:'',query:'',quickKind:'',saved:[],aiMessages:[],community:null,communityTab:'Chat',conversation:null,communityMessages:[],rsvp:false,likes:[],toastTimer:null,
+ dateChoice:'queue',customDate:'2026-11-29',customTime:'10:00',formError:''
+};
+const schedule=()=>state.schedules.find(x=>x.id===state.activeSchedule)||state.schedules[0];
+const currentTexts=()=>state.editorPlatform==='shared'?state.edit.shared:(state.edit.custom[state.editorPlatform]||state.edit.shared);
+const counter=()=>currentTexts().map(t=>Array.from(t).length).join(' · ')+(state.editorPlatform==='shared'?'':` / ${platform(state.editorPlatform)?.limit.toLocaleString()}`);
+function refreshIcons(){if(typeof lucide!=='undefined')lucide.createIcons({attrs:{width:18,height:18,'stroke-width':1.7}});}
+function flash(message){const el=root.querySelector('.hv-toast');clearTimeout(state.toastTimer);el.innerHTML=icon('check')+escape(message);el.hidden=false;refreshIcons();state.toastTimer=setTimeout(()=>{el.hidden=true;},2600);}
+function actionHeader(title,back='back-main',right=''){return `<div class="hv-headrow">${circle('arrow-left',back,'Back')}<div class="hv-screen-title">${escape(title)}</div>${right||'<span style="width:38px"></span>'}</div>`;}
+function renderHeader(){
+ if(state.page==='editor'){
+  header.innerHTML=`<div class="hv-headrow hv-editor-top">${circle('x','close-editor','Close composer')}<span class="hv-grow"></span><span class="hv-muted">${state.edit.id?'Edit post':'New post'}</span>${button('Schedule','open-schedule','','hv-button hv-white')}</div><div class="hv-accounts-tabs" aria-label="Post versions">${button('Shared','platform','shared','hv-account-tab '+(state.editorPlatform==='shared'?'hv-on':''),`aria-pressed="${state.editorPlatform==='shared'}"`)}${state.edit.selected.map(id=>button(social(id)+(state.edit.custom[id]?'<span class="hv-custom-dot"></span>':''),'platform',id,'hv-account-tab '+(state.editorPlatform===id?'hv-on':''),`aria-label="${escape(platform(id).name)} version" aria-pressed="${state.editorPlatform===id}"`)).join('')}${button(icon('plus'),'accounts','','hv-account-tab','aria-label="Select accounts"')}</div>`;
+  return;
+ }
+ if(state.page==='settings'){header.innerHTML=actionHeader('Scheduling','back-main',circle('plus','new-schedule','Create schedule'));return;}
+ if(state.page==='search'){header.innerHTML=actionHeader('Search Harvest');return;}
+ if(state.page==='detail'){header.innerHTML=actionHeader(state.detailTitle||'Details');return;}
+ if(state.community){const c=communities.find(x=>x.id===state.community);header.innerHTML=`<div class="hv-headrow">${circle('arrow-left','leave-community','Back to Harvest')}<span class="hv-avatar">${icon(c.icon)}</span><button class="hv-grow cursor-interaction" data-action="community-menu"><h3>${escape(c.full)}</h3><span class="hv-muted">${c.members} members</span></button>${circle('search','community-search','Search community')}</div>`;return;}
+ const primaries=Object.keys(navs[state.nav]);
+ header.innerHTML=`<div class="hv-headrow">${circle('sprout','profile','Profile and settings','','hv-brand')}<div class="hv-primary" aria-label="${state.nav} sections">${primaries.map(x=>button(escape(x),'primary',x,x===state.primary?'hv-on':'',`aria-pressed="${x===state.primary}"`)).join('')}</div>${circle('search','search','Search Harvest')}</div>${state.nav==='AI'?'':`<div class="hv-secondary-wrap"><div class="hv-secondary" aria-label="${state.primary} pages">${navs[state.nav][state.primary].map((x,i)=>button(icon(iconMap[x]||'folder')+escape(x),'secondary',x,x===state.secondary?'hv-on':'',`style="--pill-color:${['var(--hv-sage)','var(--hv-blue)','var(--hv-violet)','var(--hv-sand)'][i%4]}" aria-pressed="${x===state.secondary}"`)).join('')}</div></div>`}`;
+}
+function renderBottom(){
+ if(state.page==='editor'){
+  bottom.className='hv-bottom hv-editor-bottom';
+  bottom.innerHTML=`<div class="hv-toolbar"><div class="hv-toolbar-actions">${button(icon('image'),'media','','','aria-label="Add attachment"')}${button(icon('list-plus'),'add-thread','','','aria-label="Add to thread"')}${button(icon('sliders-horizontal'),'post-settings','','','aria-label="Post settings"')}</div><span class="hv-muted hv-char-count" style="font-variant-numeric:tabular-nums">${counter()}</span></div><div class="hv-editor-status"><span>Changes kept while you edit</span>${button('Save draft','save-draft','','hv-link')}</div>`;
+  return;
+ }
+ if(state.page==='settings'){
+  bottom.className='hv-bottom';bottom.innerHTML=button('Save changes','save-settings','','hv-button hv-white hv-full');return;
+ }
+ bottom.className='hv-bottom';
+ const navNames=state.community?['Chat','Forum','Events','Messages']:Object.keys(navs);
+ const active=state.community?state.communityTab:state.nav;
+ bottom.innerHTML=`${state.community?'':button(icon('plus'),'quick-create','','hv-fab','aria-label="Create anything"')}<nav class="hv-nav" aria-label="${state.community?'Community':'Main'} navigation">${navNames.map(x=>button(icon(iconMap[x]||'message-circle')+escape(x),state.community?'community-tab':'nav',x,x===active?'hv-on':'',`aria-label="${x}" aria-current="${x===active?'page':'false'}"`)).join('')}</nav>`;
+}
+function draftCard(post,status='Draft'){
+ const copy=post.shared.filter(Boolean).join('\n')||Object.values(post.custom).flat().filter(Boolean).join('\n')||'Untitled post';
+ return `<article class="hv-card hv-draft"><button type="button" class="hv-draft-main cursor-interaction" data-action="${status==='Sent'?'view-sent':'edit-post'}" data-value="${post.id}" aria-label="${status==='Sent'?'View':'Edit'} ${escape(copy.slice(0,65))}"><div class="hv-draft-meta"><span>${escape(post.date)}</span><span class="hv-tag ${status==='Scheduled'?'hv-info':status==='Sent'?'hv-good':post.error?'hv-warning':''}">${status==='Scheduled'?icon('clock-3'):''}${escape(status)}</span></div><p class="hv-draft-copy">${escape(copy)}</p><div class="hv-row hv-between">${accountMarks(post.selected)}${post.shared.length>1?`<span class="hv-caption">${post.shared.length} posts</span>`:''}${post.media.length?`<span class="hv-caption">${icon('image')} ${post.media.length}</span>`:''}</div></button>${post.error?`<div class="hv-draft-error">${icon('circle-alert')}<span>${escape(post.error)}</span>${button('Dismiss','dismiss-error',post.id,'')}</div>`:''}</article>`;
+}
+function publishScreen(){
+ const sched=schedule();
+ return `<div class="hv-card"><button class="hv-compose-prompt cursor-interaction" data-action="new-post">${icon('pencil-line')}<span>What do you want to post?</span></button><div class="hv-compose-controls">${button('<span class="hv-schedule-name">'+escape(sched.name)+'</span>'+icon('chevron-down'),'schedule-picker','','hv-button')}${accountMarks(sched.accounts.slice(0,3))}${button('New post','new-post','','hv-button hv-white')}</div></div>${section('Pick up a draft','all-drafts','',state.allDrafts?'Show less':'See all')}<div class="hv-stack">${(state.allDrafts?state.drafts:state.drafts.slice(0,3)).map(x=>draftCard(x)).join('')||empty('file-pen-line','A fresh start','Your drafts will be waiting here.','new-post','Write a post')}</div>`;
+}
+function scheduledScreen(){
+ const sched=schedule();
+ return `<div class="hv-row hv-between" style="margin:0 0 13px">${button('<span class="hv-schedule-name">'+escape(sched.name)+'</span>'+icon('chevron-down'),'schedule-picker','','hv-button')}${circle('settings-2','scheduling','Scheduling settings')}</div><button class="hv-card hv-row hv-full cursor-interaction" data-action="show-drafts" style="text-align:left">${icon('files')}<span class="hv-grow">Drafts</span><span class="hv-muted">${state.drafts.length}</span>${icon('chevron-right')}</button>${section('Upcoming',state.queued.length?'new-post':'','', 'New post')}<div class="hv-stack">${state.queued.filter(p=>p.scheduleId===state.activeSchedule).map(p=>draftCard(p,'Scheduled')).join('')||`<div class="hv-card">${empty('calendar-clock','Your next post starts here','Choose a time or let your schedule find a slot.','new-post','Create a post')}<div style="text-align:center">${button('Edit posting times','scheduling','','hv-link')}</div></div>`}</div>${section('Sent')}<div class="hv-stack">${state.sent.map(p=>draftCard(p,'Sent')).join('')}</div>`;
+}
+function spark(values,color='var(--hv-sage)'){
+ const max=Math.max(...values), min=Math.min(...values);const points=values.map((v,i)=>`${i/(values.length-1)*150},${28-(v-min)/(max-min||1)*24}`).join(' ');
+ return `<svg class="hv-sparkline" viewBox="0 0 150 32" preserveAspectRatio="none" role="img" aria-label="Illustrative trend"><polyline points="${points}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+function metrics(items){return `<div class="hv-metrics">${items.map(([label,value,change],i)=>`<button class="hv-card hv-metric cursor-interaction" data-action="metric-detail" data-value="${escape(label)}"><span class="hv-muted">${escape(label)}</span><span class="hv-value">${escape(value)}</span>${change?`<span class="hv-up">${escape(change)}</span>`:''}${spark(i%2?[2,5,3,4,7,6,8,11,8,12]:[2,2,4,3,6,7,6,9,10,12],i%2?'var(--hv-blue)':'var(--hv-sage)')}</button>`).join('')}</div>`;}
+function analyticsScreen(){
+ const factor=state.analyticsPlatform==='all'?1:(platforms.findIndex(p=>p.id===state.analyticsPlatform)+2)/11;
+ const rangeFactor=Number(state.range)/30;
+ return `<div class="hv-row" style="gap:9px;margin-bottom:14px"><div class="hv-chiprow hv-grow">${button('All','analytics-platform','all','hv-chip '+(state.analyticsPlatform==='all'?'hv-on':''))}${platforms.filter(p=>state.connected.includes(p.id)).map(p=>button(social(p.id)+escape(p.name),'analytics-platform',p.id,'hv-chip '+(state.analyticsPlatform===p.id?'hv-on':''))).join('')}</div>${button(state.range+' days'+icon('chevron-down'),'date-range','','hv-button')}</div>${metrics([['Followers',Math.round(525*factor).toLocaleString(),'+12 this period'],['Views',(4.7*factor*rangeFactor).toFixed(1)+'K','+18.2%']])}<div class="hv-card" style="margin-top:12px"><span class="hv-muted">Views per day</span><svg class="hv-line-chart" viewBox="0 0 310 120" preserveAspectRatio="none" role="img" aria-label="Sample views per day for the selected period"><defs><linearGradient id="hv-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6b5ad" stop-opacity=".23"/><stop offset="1" stop-color="#a6b5ad" stop-opacity="0"/></linearGradient></defs><path d="M0 112 L12 35 L27 23 L38 30 L52 29 L64 27 L80 29 L91 108 L108 110 L130 106 L150 112 L174 113 L198 111 L220 107 L242 113 L263 114 L287 112 L310 112 L310 120 L0 120 Z" fill="url(#hv-area)"/><path d="M0 112 L12 35 L27 23 L38 30 L52 29 L64 27 L80 29 L91 108 L108 110 L130 106 L150 112 L174 113 L198 111 L220 107 L242 113 L263 114 L287 112 L310 112" fill="none" stroke="#c8cfc9" stroke-width="1.8" stroke-linejoin="round"/></svg><div class="hv-row hv-between hv-caption"><span>${state.range==='7'?'Nov 22':state.range==='90'?'Aug 31':'Oct 30'}</span><span>Nov 28</span></div></div>${section('Best this period')}<div class="hv-card hv-list">${[['Most viewed','Faith in everyday life','3.0K views · 11 likes'],['Most liked','Growing together in faith','42 likes · 8 shares']].map(([label,title,meta])=>`<button class="hv-list-row cursor-interaction" data-action="post-insights" data-value="${escape(title)}">${social('x')}<div class="hv-column hv-grow"><span class="hv-caption">${label}</span><span>${title}</span><span class="hv-muted">${meta}</span></div></button>`).join('')}</div>${section('Top posts','post-insights','All posts')}<div class="hv-card hv-list">${[['A life of purpose','142 views · 12 likes'],['Start with one small step','98 views · 8 likes']].map(([title,meta])=>`<button class="hv-list-row cursor-interaction" data-action="post-insights" data-value="${title}">${social('youtube')}<div class="hv-column"><span>${title}</span><span class="hv-muted">${meta}</span></div>${icon('chevron-right','hv-chevron')}</button>`).join('')}</div>`;
+}
+function recordsBlock(module,all=false){
+ if(module==='Tasks')return `<div class="hv-card hv-list">${['Prepare Sunday update','Follow up with partners','Review giving report'].slice(0,all?3:2).map((t,i)=>`<label class="hv-list-row cursor-interaction"><input class="hv-check" type="checkbox" data-field="task" data-index="${i}" ${state.tasks[i]?'checked':''}><span style="${state.tasks[i]?'color:var(--hv-muted);text-decoration:line-through':''}">${t}</span></label>`).join('')}</div>`;
+ const rows=sampleRecords[module]||[[module==='Forms'?'New visitor form':module==='Follow-up'?'Welcome new contacts':module==='Links'?'Ministry links':module,'Updated today','']];
+ return `<div class="hv-card hv-list">${rows.slice(0,all?30:2).map(([title,meta,right])=>`<button class="hv-list-row cursor-interaction" data-action="record-detail" data-value="${escape(title)}">${module==='Contacts'||module==='Customers'?avatar(right):icon(iconMap[module]||'file-text')}<span class="hv-grow hv-column"><span>${escape(title)}</span><span class="hv-muted">${escape(meta)}</span></span>${right&&right.startsWith('€')?`<span class="hv-muted">${escape(right)}</span>`:icon('chevron-right','hv-chevron')}</button>`).join('')}</div>`;
+}
+function communityShortcuts(){return `<div class="hv-community-row">${communities.map(c=>button(`<span class="hv-cover-icon">${icon(c.icon)}</span><span>${c.name}</span>`,'open-community',c.id,'hv-community-shortcut')).join('')}</div>`;}
+function notifications(){return `${section('Notifications','notifications-all','',state.notificationsAll?'Show less':'See all')}<div class="hv-card hv-list">${[['A new partner joined','Maria joined Harvest Community','users-round'],['Your weekly update is ready','Ministry newsletter · 15 min ago','mail'],['A task needs your attention','Follow up with partners · Today','list-checks'],['Your course has a new student','Foundations of faith','book-open']].slice(0,state.notificationsAll?4:2).map(([title,meta,ico])=>`<button class="hv-list-row cursor-interaction" data-action="record-detail" data-value="${title}">${icon(ico)}<span class="hv-grow hv-column"><span style="font-size:13px">${title}</span><span class="hv-muted">${meta}</span></span>${!state.notificationsRead?'<span class="hv-badge-dot"></span>':''}</button>`).join('')}<div style="padding:1px 14px 8px;text-align:right">${button(state.notificationsRead?'All caught up':'Mark all as read','read-notifications','','hv-link')}</div></div>`;}
+function homeScreen(){
+ if(state.primary==='Overview'&&state.secondary==='Dashboard')return `${section('Your communities','your-access')}${communityShortcuts()}${section('Workspace analytics')}${metrics([['Contacts','2,847','+124 this month'],['Giving','€12.4K','+18.2%']])}${notifications()}${section('My focus','jump','Tasks')}${recordsBlock('Tasks')}${section('Coming up','jump','Calendar')}${recordsBlock('Calendar')}`;
+ return genericScreen();
+}
+function genericScreen(){
+ if(state.secondary!=='Dashboard'&&!['Revenue','Sales','Customers'].includes(state.secondary))return `<div class="hv-row hv-between" style="margin:6px 0 15px"><h2>${escape(state.secondary)}</h2>${button(icon('plus'),'create-module',state.secondary,'hv-link',`aria-label="New ${escape(state.secondary)}"`)}</div>${recordsBlock(state.secondary,true)}`;
+ const stats={Office:[['Unread mail','8','3 important'],['Open tasks','12','3 due today']],Ministry:[['Volunteers','24','4 new'],['Upcoming events','6','This month']],CRM:[['Contacts','2,847','124 new'],['Follow-ups','12','5 due today']],Connect:[['Responses','148','+24 this week'],['Link visits','1.2K','+18%']],Giving:[['Total giving','€12.4K','+18.2%'],['Donors','142','12 new']],Newsletter:[['Subscribers','840','+24 this month'],['Open rate','42%','+4.1%']],Website:[['Visitors','3.2K','+24%'],['Link clicks','420','+12%']],Selling:[['Revenue','€840','+18%'],['Orders','56','8 new']],Analytics:[['Revenue','€840','+18%'],['Customers','42','6 new']]};
+ const modules=(navs[state.nav][state.primary]||[]).filter(x=>!['Dashboard','Analytics','Settings'].includes(x));
+ return `${section(state.primary+' analytics')}${metrics(stats[state.primary]||stats.CRM)}${modules.slice(0,4).map(x=>section(x,'jump',x)+recordsBlock(x)).join('')}`;
+}
+function storeScreen(){
+ if(state.primary==='Your access'){
+  const comm=state.secondary==='All'||state.secondary==='Communities';
+  return `${section('Your access')}<div class="hv-stack">${comm?communities.map(c=>`<button class="hv-card cursor-interaction" style="padding:0;text-align:left" data-action="open-community" data-value="${c.id}"><div class="hv-cover">${icon(c.icon)}</div><div class="hv-row" style="padding:14px"><div class="hv-column hv-grow"><strong>${c.full}</strong><span class="hv-muted">Community · ${c.members} members</span></div>${icon('arrow-up-right')}</div></button>`).join(''):''}${state.secondary!=='Communities'?`<button class="hv-card cursor-interaction" data-action="record-detail" data-value="Foundations of faith"><div class="hv-row">${icon('book-open')}<div class="hv-column hv-grow"><strong>Foundations of faith</strong><span class="hv-muted">Course · 3 of 8 lessons completed</span></div>${icon('chevron-right')}</div></button><button class="hv-card cursor-interaction" data-action="record-detail" data-value="Bible study guide"><div class="hv-row">${icon('file-down')}<div class="hv-column hv-grow"><strong>Bible study guide</strong><span class="hv-muted">Digital download · In your library</span></div>${icon('chevron-right')}</div></button>`:''}</div>`;
+ }
+ if(state.secondary==='Communities')return `${section('Community settings','create-module','Community','New community')}<div class="hv-card hv-list">${communities.map(c=>`<button class="hv-list-row cursor-interaction" data-action="manage-community" data-value="${c.id}">${icon(c.icon)}<span class="hv-column hv-grow"><strong>${c.full}</strong><span class="hv-muted">${c.members} members · Manage access</span></span>${icon('settings-2')}</button>`).join('')}</div>`;
+ return genericScreen();
+}
+function aiScreen(){return `<div class="hv-row hv-between">${circle('history','ai-history','Chat history')}<span class="hv-muted">Harvest AI</span>${circle('square-pen','new-ai','New conversation')}</div>${state.aiMessages.length?state.aiMessages.map(x=>`<div class="hv-message">${escape(x)}</div><p class="hv-muted" style="padding:4px 0 12px">Saved in your preview conversation.</p>`).join(''):`<div style="text-align:center;margin:30px 0"><div class="hv-ai-orb">${icon('sparkles')}</div><h1>How can I help today?</h1><p class="hv-muted" style="margin-top:8px">Ideas, ministry and meaningful work.</p></div><div class="hv-card hv-list">${['Draft a ministry update','Plan our next gathering','Help with a follow-up'].map(x=>`<button class="hv-list-row cursor-interaction" data-action="ai-prompt" data-value="${x}">${icon('sparkles')}<span>${x}</span>${icon('arrow-up-right','hv-chevron')}</button>`).join('')}</div>`}<form class="hv-ai-input" data-form="ai"><input aria-label="Message Harvest AI" name="message" placeholder="Message Harvest AI…" autocomplete="off"><button type="submit" aria-label="Send message" class="cursor-interaction">${icon('arrow-up')}</button></form>`;}
+function socialOther(){
+ if(state.secondary==='Inbox')return `${section('Social inbox')}<div class="hv-card hv-list">${[['Maria Ionescu','Thank you for the encouragement!','instagram'],['Daniel Pop','What time is the Sunday gathering?','facebook']].map(([name,msg,p])=>`<button class="hv-list-row cursor-interaction" data-action="inbox-message" data-value="${name}">${avatar(name.split(' ').map(x=>x[0]).join(''))}<span class="hv-column hv-grow"><span>${name}</span><span class="hv-muted">${msg}</span></span>${social(p)}</button>`).join('')}</div>`;
+ if(state.secondary==='Auto DM')return `${section('Auto DM','quick-kind','Automation','New')}<div class="hv-card hv-list"><div class="hv-list-row">${icon('message-circle-reply')}<span class="hv-column hv-grow"><strong>Welcome new followers</strong><span class="hv-muted">Instagram · Keyword: WELCOME</span></span>${button('', 'automation-toggle','','hv-switch','role="switch" aria-label="Welcome automation" aria-checked="true"')}</div></div>`;
+ if(state.secondary==='Ads')return `${section('Ad campaigns','quick-kind','Ad campaign','New campaign')}${metrics([['Reach','8.2K','+12.4%'],['Link clicks','186','+21 this week']])}<div style="margin-top:14px">${recordsBlock('Campaigns')}</div>`;
+ if(state.secondary==='Discover')return `${section('Ideas for your next post')}<div class="hv-card"><p style="font-size:16px;line-height:1.65;margin-bottom:16px">“Faithfulness often starts with the small thing right in front of you.”</p><div class="hv-row hv-between"><span class="hv-muted">Ministry inspiration</span>${button(icon('plus')+'Use idea','use-idea','','hv-button')}</div></div>`;
+ return analyticsScreen();
+}
+function communityScreen(){
+ const c=communities.find(x=>x.id===state.community);
+ if(state.conversation)return `<div class="hv-row" style="margin-bottom:14px">${circle('arrow-left','close-conversation','Back to channels')}<h3>${escape(state.conversation)}</h3></div><div class="hv-card"><div class="hv-row">${avatar('DP')}<span class="hv-muted">Daniel · Today, 09:12</span></div><p style="margin-top:12px">Welcome! It’s good to grow together.</p></div>${state.communityMessages.filter(x=>x.room===state.conversation).map(x=>`<div class="hv-message">${escape(x.text)}</div>`).join('')}<form class="hv-ai-input" data-form="community"><input name="message" aria-label="Community message" placeholder="Write a message…"><button class="cursor-interaction" type="submit" aria-label="Send message">${icon('arrow-up')}</button></form>`;
+ if(state.communityTab==='Chat')return `<div class="hv-card hv-list">${[['General','Welcome to '+c.full,'message-circle'],['Prayer requests','Maria: Please pray for our team.','heart-handshake'],['Introductions','Andrei: Happy to be here!','hand'],['Bible study','This week’s reading','book-open'],['Announcements','Our Sunday gathering','megaphone']].map(([name,msg,ico],i)=>`<button class="hv-list-row cursor-interaction" data-action="conversation" data-value="${name}">${icon(ico)}<span class="hv-column hv-grow"><strong>${name}</strong><span class="hv-muted">${msg}</span></span>${i<3?`<span class="hv-tag">${[12,4,3][i]}</span>`:''}</button>`).join('')}</div>`;
+ if(state.communityTab==='Forum')return `${section('Pinned')}<div class="hv-card" style="padding:0"><div class="hv-cover">${icon('sprout')}</div><div style="padding:15px"><h2>Growing together in faith</h2><p class="hv-muted" style="margin:8px 0 14px">A place to connect and encourage one another.</p><div class="hv-row">${button(icon('heart')+(state.likes.includes('welcome')?' 13':' 12'),'like','welcome','hv-link')}${button(icon('message-circle')+' Comments','conversation','Welcome to Harvest','hv-link')}</div></div></div>`;
+ if(state.communityTab==='Events')return `${section('Upcoming')}<div class="hv-card"><div class="hv-row"><span class="hv-date-block"><small>DEC</small>06</span><div class="hv-column"><strong>Sunday community gathering</strong><span class="hv-muted">18:00–19:00 · Online</span></div></div><div style="margin-top:15px">${button(state.rsvp?icon('check')+'You’re going':'RSVP','rsvp','','hv-button '+(!state.rsvp?'hv-white':''))}</div></div>`;
+ return `${section('Messages')}<div class="hv-card hv-list">${['Daniel Pop','Maria Ionescu','Community support'].map(name=>`<button class="hv-list-row cursor-interaction" data-action="conversation" data-value="${name}">${avatar(name.split(' ').map(x=>x[0]).join(''))}<span class="hv-grow">${name}</span>${icon('chevron-right','hv-chevron')}</button>`).join('')}</div>`;
+}
+function editorScreen(){
+ const e=state.edit, pf=platform(state.editorPlatform), customized=!!e.custom[state.editorPlatform];
+ const texts=currentTexts();
+ const person=`<div class="hv-account-person">${avatar()}<span class="hv-column hv-grow"><strong>Harvest Ministry</strong><button class="hv-muted cursor-interaction" data-action="accounts">${pf?pf.name:escape(e.selected.map(id=>platform(id).name).slice(0,2).join(', '))+(e.selected.length>2?` +${e.selected.length-2}`:'')}${icon('chevron-down')}</button></span></div>`;
+ const textarea=texts.map((t,i)=>`<div class="${texts.length>1?'hv-thread-part':''}">${texts.length>1?`<div class="hv-thread-number"><span>${i+1}/${texts.length}</span>${button(icon('x'),'remove-thread',String(i),'',`aria-label="Remove post ${i+1}"`)}</div>`:''}<textarea class="hv-post-text" data-field="post-text" data-index="${i}" aria-label="${i===0?'Post text':'Thread post '+(i+1)}" placeholder="${i?'Add to the thread…':pf?'Write for '+pf.name+'…':'Write a post…'}" rows="${texts.length>1?'4':'7'}">${escape(t)}</textarea></div>`).join('');
+ const attachments=e.media.map((m,i)=>`<div class="hv-attachment">${m.url&&m.type.startsWith('image/')?`<img src="${m.url}" alt="Attachment preview">`:icon(m.type.startsWith('video/')?'video':'file-text')}<span class="hv-column hv-grow"><span class="hv-attachment-name">${escape(m.name)}</span><span class="hv-caption">${m.type.startsWith('image/')?'Image':m.type.startsWith('video/')?'Video':'File'} · attached locally</span></span>${button(icon('x'),'remove-media',String(i),'hv-link',`aria-label="Remove ${escape(m.name)}"`)}</div>`).join('');
+ const titleField=state.editorPlatform==='youtube'?`<div class="hv-field" style="margin-top:0"><label for="hv-video-title">Short title <span style="color:var(--hv-rose)">*</span></label><input id="hv-video-title" class="hv-input" data-field="video-title" value="${escape(e.title)}" placeholder="Give your video a title" maxlength="100"><span class="hv-caption">Used as the YouTube title. Your post becomes the description.</span></div>`:'';
+ return `${state.editorPlatform==='shared'?person:`<div class="hv-row hv-between" style="margin-bottom:13px"><span class="hv-muted hv-sync-label">${customized?'Own version · '+pf.name:'Synced with shared post'}</span>${button(customized?'Reset to shared':'Customize',customized?'reset-shared':'customize','','hv-link')}</div>`}${state.editorPlatform==='shared'?`${textarea}${attachments}${button(icon('plus')+'Add to thread','add-thread','','hv-link')}`:`<div class="hv-platform-editor">${person}${titleField}${textarea}${attachments}<span class="hv-caption hv-inline-counter">${counter()} · ${customized?'Edits stay on '+pf.name:'Follows your shared post'}</span></div>${button(icon('plus')+'Add to thread','add-thread','','hv-link')}`}`;
+}
+function settingsScreen(){
+ const sd=state.settingsDraft;
+ return `<p class="hv-muted" style="margin:2px 0 14px">Manage accounts, timezone and posting times.</p>${section('Connected accounts')}<div class="hv-card hv-list">${platforms.map(p=>`<button class="hv-list-row cursor-interaction" data-action="connect-account" data-value="${p.id}">${social(p.id)}<span class="hv-column hv-grow"><span>${p.name}</span>${state.connected.includes(p.id)?'<span class="hv-caption">Harvest Ministry</span>':''}</span>${state.connected.includes(p.id)?`<span class="hv-tag hv-good">${icon('check')}</span>`:'<span class="hv-caption">Connect</span>'}</button>`).join('')}</div>${section('Schedule')}<div class="hv-card hv-list"><button class="hv-list-row cursor-interaction" data-action="schedule-picker">${icon('clock-3')}<span class="hv-grow">${escape(sd.name)}</span>${icon('chevron-right','hv-chevron')}</button></div>${section('Timezone')}<div class="hv-card hv-list"><button class="hv-list-row cursor-interaction" data-action="timezone">${icon('globe')}<span class="hv-grow">Timezone</span><span class="hv-muted">${escape(sd.timezone.replace('/',' / '))}</span>${icon('chevron-right','hv-chevron')}</button></div><p class="hv-caption" style="margin:8px 2px">Queue times use this timezone.</p>${section('Cadence')}<div class="hv-card hv-row hv-between"><span>Natural posting times</span>${button('','natural-toggle','','hv-switch',`role="switch" aria-label="Natural posting times" aria-checked="${sd.natural}"`)}</div><p class="hv-caption" style="margin:8px 2px">Spread posts naturally within your selected slots.</p>${section('Queue slots')}<div class="hv-card">${slotsMarkup(sd)}${button(icon('plus')+'Add posting time','add-slot','','hv-link')}</div>`;
+}
+function slotsMarkup(sd){return sd.slots.map((slot,i)=>`<div class="hv-slot"><div class="hv-row hv-between"><input type="time" value="${slot.time}" aria-label="Posting time ${i+1}" data-field="slot-time" data-index="${i}">${button(icon('trash-2'),'remove-slot',String(i),'hv-remove',`aria-label="Remove posting time ${i+1}"`)}</div><div class="hv-weekdays">${[['M',1],['T',2],['W',3],['T',4],['F',5],['S',6],['S',0]].map(([label,day])=>button(label,'slot-day',i+':'+day,'hv-day '+(slot.days.includes(day)?'hv-on':''),`aria-label="${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][day]} for slot ${i+1}" aria-pressed="${slot.days.includes(day)}"`)).join('')}</div></div>`).join('');}
+function searchResults(){
+ const results=Object.entries(navs).flatMap(([nav,ss])=>Object.entries(ss).flatMap(([primary,mods])=>mods.map(secondary=>({nav,primary,secondary})))).filter(x=>(x.nav+' '+x.primary+' '+x.secondary).toLowerCase().includes(state.globalQuery.toLowerCase()));
+ return results.map(x=>`<button class="hv-result cursor-interaction" data-action="search-result" data-value="${escape([x.nav,x.primary,x.secondary].join('|'))}">${icon(iconMap[x.secondary]||'folder')}<span class="hv-column hv-grow"><span>${x.secondary}</span><span class="hv-muted">${x.nav} · ${x.primary}</span></span>${icon('arrow-up-right')}</button>`).join('')||empty('search','No results','Try a module, community or feature name.');
+}
+function renderBody(){
+ body.className='hv-body'+(state.page==='editor'?' hv-editor-body':'');
+ if(state.page==='editor'){body.innerHTML=editorScreen();return;}
+ if(state.page==='settings'){body.innerHTML=settingsScreen();return;}
+ if(state.page==='search'){body.innerHTML=`<div class="hv-searchbox">${icon('search')}<input class="hv-input" aria-label="Search Harvest" data-field="global-search" placeholder="Search Harvest…" value="${escape(state.globalQuery)}"></div><div id="hv-search-results">${searchResults()}</div>`;return;}
+ if(state.page==='detail'){body.innerHTML=state.detailHTML;return;}
+ if(state.community){body.innerHTML=communityScreen();return;}
+ if(state.nav==='Home')body.innerHTML=homeScreen();
+ else if(state.nav==='People')body.innerHTML=genericScreen();
+ else if(state.nav==='AI')body.innerHTML=aiScreen();
+ else if(state.nav==='Store')body.innerHTML=storeScreen();
+ else if(state.primary!=='Social')body.innerHTML=genericScreen();
+ else if(state.secondary==='Publish')body.innerHTML=publishScreen();
+ else if(state.secondary==='Scheduled')body.innerHTML=scheduledScreen();
+ else if(state.secondary==='Analytics')body.innerHTML=analyticsScreen();
+ else body.innerHTML=socialOther();
+}
+function render(keepScroll=false){
+ const y=keepScroll?body.scrollTop:0;
+ const secondaryScroll=header.querySelector('.hv-secondary')?.scrollLeft||0;
+ const chipScroll=header.querySelector('.hv-accounts-tabs')?.scrollLeft||0;
+ renderHeader();renderBody();renderBottom();renderOverlay();refreshIcons();body.scrollTop=y;
+ const secondary=header.querySelector('.hv-secondary');if(secondary){secondary.scrollLeft=secondaryScroll;const active=secondary.querySelector('.hv-on');if(active){const left=active.offsetLeft-secondary.offsetLeft;if(left<secondary.scrollLeft||left+active.offsetWidth>secondary.scrollLeft+secondary.clientWidth)secondary.scrollLeft=Math.max(0,left-(secondary.clientWidth-active.offsetWidth)/2);}}
+ const chips=header.querySelector('.hv-accounts-tabs');if(chips){chips.scrollLeft=chipScroll;const active=chips.querySelector('.hv-on');if(active){const left=active.offsetLeft-chips.offsetLeft;if(left<chips.scrollLeft||left+active.offsetWidth>chips.scrollLeft+chips.clientWidth)chips.scrollLeft=Math.max(0,left-(chips.clientWidth-active.offsetWidth)/2);}}
+}
+const creationGroups={Office:['Email','Task','Appointment','Document','Spreadsheet','Upload file'],Ministry:['Event','Campaign','Livestream','Volunteer'],People:['Contact','Company','Pipeline','Form','QR & Link','Follow-up'],Giving:['Donation','Fundraiser','Pledge','Fund'],Publish:['Social post','Newsletter','Automation','Article','Link in bio','Ad campaign'],Store:['Course','Digital product','Coaching','Membership','Workshop','Coupon','Community']};
+const creationIcons={'Social post':'send','Email':'mail','Task':'list-checks','Appointment':'calendar-plus','Document':'file-text','Spreadsheet':'sheet','Upload file':'file-up','Event':'calendar','Campaign':'flag','Livestream':'radio','Volunteer':'hand-heart','Contact':'user-round-plus','Company':'building-2','Pipeline':'columns-3','Form':'text-cursor-input','QR & Link':'qr-code','Follow-up':'heart-handshake','Donation':'gift','Fundraiser':'piggy-bank','Pledge':'handshake','Fund':'wallet','Newsletter':'mail-plus','Automation':'zap','Article':'newspaper','Link in bio':'link-2','Ad campaign':'target','Course':'book-open','Digital product':'package','Coaching':'video','Membership':'badge-check','Workshop':'presentation','Coupon':'ticket-percent','Community':'messages-square'};
+function quickActions(){
+ const groups=Object.entries(creationGroups).sort(([a],[b])=>Number(b===(state.nav==='Home'?'Office':state.nav))-Number(a===(state.nav==='Home'?'Office':state.nav)));
+ return groups.map(([name,items])=>{const filtered=items.filter(x=>(name+' '+x).toLowerCase().includes(state.query.toLowerCase()));return filtered.length?section(name)+`<div class="hv-card hv-list">${filtered.map(x=>`<button class="hv-list-row cursor-interaction" data-action="quick-kind" data-value="${x}">${icon(creationIcons[x])}<span class="hv-grow">${x}</span>${icon('chevron-right','hv-chevron')}</button>`).join('')}</div>`:''}).join('')||empty('search','No matching actions','Try “post”, “product” or “task”.');
+}
+function toggle(label,field,value,description=''){return `<div class="hv-list-row"><span class="hv-column hv-grow"><span>${label}</span>${description?`<span class="hv-muted">${description}</span>`:''}</span>${button('','post-toggle',field,'hv-switch',`role="switch" aria-label="${label}" aria-checked="${value}"`)}</div>`;}
+function selectRow(label,sub,ico,chosen,action,value){return `<button class="hv-select-row cursor-interaction ${chosen?'hv-chosen':''}" data-action="${action}" data-value="${escape(value)}">${ico}<span class="hv-column hv-grow"><span>${escape(label)}</span>${sub?`<span class="hv-muted">${escape(sub)}</span>`:''}</span><span class="hv-select-check">${chosen?icon('check'):''}</span></button>`;}
+function nextSlotLabel(){const sd=schedule();const slots=sd.slots.filter(x=>x.days.length).sort((a,b)=>a.time.localeCompare(b.time));if(!slots.length)return null;const start=new Date('2026-11-28T20:00:00Z');for(let d=1;d<367;d++){const date=new Date(start);date.setUTCDate(start.getUTCDate()+d);for(const slot of slots.filter(x=>x.days.includes(date.getUTCDay()))){const label=`${new Intl.DateTimeFormat('en',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}).format(date)} · ${slot.time}`;if(!state.queued.some(p=>p.scheduleId===sd.id&&p.id!==state.edit?.id&&p.date===label))return label;}}return null;}
+function openOverlay(type,extra={}){state.previousFocus=document.activeElement;state.overlay={type,...extra};state.formError='';renderOverlay();refreshIcons();requestAnimationFrame(()=>{const focus=modalHost.querySelector('input:not([type=file]),textarea,button');focus?.focus({preventScroll:true});});}
+function closeOverlay(){state.overlay=null;state.formError='';renderOverlay();state.previousFocus?.isConnected&&state.previousFocus.focus({preventScroll:true});}
+function renderOverlay(){
+ for(const el of [header,body,bottom]){el.inert=!!state.overlay;}
+ if(!state.overlay){modalHost.innerHTML='';return;}
+ const o=state.overlay;let title='',content='',footer='';
+ if(o.type==='quick-create'){
+  title='Create new';content=`<div class="hv-searchbox">${icon('search')}<input class="hv-input" data-field="quick-search" value="${escape(state.query)}" placeholder="What would you like to create?" aria-label="Search creation actions"></div><div id="hv-quick-results">${quickActions()}</div>`;
+ }else if(o.type==='profile'){
+  title='Your workspace';content=`<div class="hv-row" style="padding:4px 0 18px">${avatar()}<span class="hv-column"><strong>Matei Bumb</strong><span class="hv-muted">Harvest Ministry</span></span></div><div class="hv-card hv-list">${[['user-round','Your profile','Profile'],['settings-2','Workspace settings','Workspace settings'],['link','Connected accounts','Connected accounts'],['bell','Notifications','Notifications']].map(([ico,name,v])=>`<button class="hv-list-row cursor-interaction" data-action="profile-action" data-value="${v}">${icon(ico)}<span class="hv-grow">${name}</span>${icon('chevron-right','hv-chevron')}</button>`).join('')}</div>`;
+ }else if(o.type==='schedule-picker'){
+  title='Choose schedule';content=`<div class="hv-card" style="padding:2px 13px">${state.schedules.map(sd=>selectRow(sd.name,sd.accounts.length+' accounts · '+sd.slots.length+' posting times',icon('clock-3'),sd.id===state.activeSchedule,'choose-schedule',sd.id)).join('')}</div><div style="padding:10px 0 0">${button(icon('plus')+'New schedule','new-schedule','','hv-link')}</div>`;
+ }else if(o.type==='new-schedule'){
+  const sd=state.newScheduleDraft;title='New schedule';
+  content=`<div class="hv-field"><label for="hv-schedule-name">Schedule name</label><input id="hv-schedule-name" class="hv-input" data-field="schedule-name" value="${escape(sd.name)}" placeholder="e.g. Weekly encouragement"></div><div class="hv-field"><label for="hv-schedule-zone">Timezone</label><select id="hv-schedule-zone" class="hv-input" data-field="new-timezone">${['Europe/Berlin','Europe/Bucharest','Europe/London','America/New_York','UTC'].map(z=>`<option ${z===sd.timezone?'selected':''}>${z}</option>`).join('')}</select></div>${section('Accounts')}<div class="hv-card" style="padding:1px 13px">${platforms.filter(p=>state.connected.includes(p.id)).map(p=>selectRow(p.name,'Harvest Ministry',social(p.id),sd.accounts.includes(p.id),'new-schedule-account',p.id)).join('')}</div>${section('First posting time')}<div class="hv-card"><div class="hv-row hv-between"><label class="hv-muted" for="hv-first-slot">Time</label><input id="hv-first-slot" class="hv-input" style="width:125px" data-field="new-slot-time" type="time" value="${sd.slots[0].time}"></div><div class="hv-weekdays">${[['M',1],['T',2],['W',3],['T',4],['F',5],['S',6],['S',0]].map(([l,d])=>button(l,'new-slot-day',String(d),'hv-day '+(sd.slots[0].days.includes(d)?'hv-on':''),`aria-label="${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d]}" aria-pressed="${sd.slots[0].days.includes(d)}"`)).join('')}</div></div>`;
+  footer=button('Create schedule','save-new-schedule','','hv-button hv-white hv-full');
+ }else if(o.type==='timezone'){
+  title='Timezone';content=['Europe/Berlin','Europe/Bucharest','Europe/London','America/New_York','America/Los_Angeles','UTC'].map(z=>selectRow(z.replace('/',' / '),'',icon('globe'),z===state.settingsDraft.timezone,'select-timezone',z)).join('');
+ }else if(o.type==='accounts'){
+  title='Select accounts';content=`<p class="hv-muted" style="margin-bottom:10px">Choose where this post will appear.</p><div class="hv-card" style="padding:1px 13px">${platforms.map(p=>selectRow(p.name,state.connected.includes(p.id)?'Harvest Ministry':'Not connected',social(p.id),state.edit.selected.includes(p.id),'toggle-account',p.id)).join('')}</div>`;footer=button('Done','close-overlay','','hv-button hv-white hv-full');
+ }else if(o.type==='media'){
+  title='Add attachment';content=`<div class="hv-card hv-list">${[['image','Photo or video','image/*,video/*'],['file-text','PDF document','application/pdf'],['paperclip','Other files','*/*']].map(([ico,label,accept])=>`<label class="hv-list-row cursor-interaction">${icon(ico)}<span class="hv-grow">${label}</span>${icon('chevron-right','hv-chevron')}<input type="file" class="hv-sr-only" data-field="media-upload" accept="${accept}" multiple aria-label="${label}"></label>`).join('')}</div>`;
+ }else if(o.type==='post-settings'){
+  title='Post settings';const e=state.edit;
+  content=`<div class="hv-field"><label for="hv-post-video-title">Short title · YouTube</label><input id="hv-post-video-title" class="hv-input" data-field="video-title" maxlength="100" value="${escape(e.title)}" placeholder="Add a video title"><span class="hv-caption">Required when YouTube is selected.</span></div><div class="hv-card hv-list">${toggle('Made with AI','madeWithAI',e.madeWithAI,'Add a disclosure where supported.')}${toggle('First comment','commentOn',e.commentOn,'Facebook, Instagram, Threads and X.')}${e.commentOn?`<div style="padding:0 14px 14px"><textarea class="hv-input" data-field="first-comment" aria-label="First comment" placeholder="Write your first comment…">${escape(e.firstComment)}</textarea></div>`:''}${toggle('Auto repost on X','autoRepost',e.autoRepost)}</div>`;
+  footer=button('Done','close-overlay','','hv-button hv-white hv-full');
+ }else if(o.type==='schedule-post'){
+  title='Schedule post';
+  const next=nextSlotLabel();
+  content=`<div class="hv-row hv-between" style="margin-bottom:14px"><span class="hv-muted">Posting schedule</span>${button('<span class="hv-schedule-name">'+escape(schedule().name)+'</span>'+icon('chevron-down'),'schedule-picker','','hv-button')}</div><div class="hv-card" style="padding:1px 13px">${selectRow('Next available slot',next||'Add a posting time in settings',icon('calendar-clock'),state.dateChoice==='queue','date-choice','queue')}${selectRow('Choose a date and time','Schedule it exactly when you want',icon('calendar-days'),state.dateChoice==='custom','date-choice','custom')}</div>${state.dateChoice==='custom'?`<div class="hv-field-pair"><div class="hv-field"><label for="hv-post-date">Date</label><input id="hv-post-date" class="hv-input" type="date" data-field="post-date" min="2026-11-28" value="${state.customDate}"></div><div class="hv-field"><label for="hv-post-time">Time</label><input id="hv-post-time" class="hv-input" type="time" data-field="post-time" value="${state.customTime}"></div></div>`:''}<p class="hv-caption" style="margin:12px 1px">${schedule().timezone.replace('/',' / ')} · ${state.edit.selected.length} accounts</p><div class="hv-card hv-list"><button class="hv-list-row cursor-interaction" data-action="save-draft">${icon('file-pen-line')}<span class="hv-grow">Save as draft</span>${icon('chevron-right','hv-chevron')}</button><button class="hv-list-row cursor-interaction" data-action="publish-now">${icon('send')}<span class="hv-grow">Publish now</span>${icon('chevron-right','hv-chevron')}</button></div>`;
+  footer=button(icon('calendar-check')+'Confirm schedule','confirm-schedule','','hv-button hv-white hv-full');
+ }else if(o.type==='close-editor'){
+  title='Keep your post?';content='<p class="hv-muted">Save this post as a draft and pick it up later.</p>';footer=`<div class="hv-row">${button('Keep editing','close-overlay','','hv-button hv-grow')}${button('Save draft','save-draft','','hv-button hv-white hv-grow')}</div><div style="text-align:center;padding-top:8px">${button('Discard changes','discard-editor','','hv-link')}</div>`;
+ }else if(o.type==='date-range'){
+  title='Date range';content=[7,30,90].map(x=>selectRow('Last '+x+' days','',icon('calendar-days'),state.range===String(x),'set-range',x)).join('');
+ }else if(o.type==='metric-detail'){
+  title=o.label;content=`<div class="hv-card"><span class="hv-muted">Last ${state.range} days</span><div class="hv-value" style="margin:10px 0">${o.label.includes('iews')?'4.7K':o.label.includes('iving')?'€12.4K':o.label==='Followers'?'525':'2,847'}</div>${spark([3,4,3,6,7,5,10,9,15,17,16,21])}<div class="hv-row hv-between hv-caption"><span>Oct 30</span><span>Nov 28</span></div></div><p class="hv-muted" style="margin-top:14px">Sample performance for this preview.</p>`;
+ }else if(o.type==='quick-form'){
+  title='New '+state.quickKind.toLowerCase();const product=['Course','Digital product','Coaching','Membership','Workshop'].includes(state.quickKind);
+  content=`<div class="hv-field"><label for="hv-create-name">${product?'Product name':'Name'}</label><input id="hv-create-name" class="hv-input" data-field="create-name" value="${escape(state.quickName||'')}" placeholder="Give it a name"></div><div class="hv-field"><label for="hv-create-desc">Description</label><textarea id="hv-create-desc" class="hv-input" data-field="create-desc" placeholder="Add some details…">${escape(state.quickDesc||'')}</textarea></div>${product?`<div class="hv-field"><label for="hv-create-price">Price (€)</label><input id="hv-create-price" class="hv-input" data-field="create-price" type="number" min="0" step="0.01" value="${escape(state.quickPrice||'')}" placeholder="0.00"></div>`:''}`;footer=button('Save draft','save-item','','hv-button hv-white hv-full');
+ }else if(o.type==='connect-account'){
+  title=platform(o.platform).name;content=`<div class="hv-card hv-row">${social(o.platform)}<div class="hv-column"><strong>Harvest Ministry</strong><span class="hv-muted">${state.connected.includes(o.platform)?'Selected account':'Add an account'}</span></div></div><p class="hv-muted" style="margin:14px 0">Account connection is simulated in this preview.</p>`;footer=button(state.connected.includes(o.platform)?'Disconnect demo account':'Connect demo account','confirm-connect',o.platform,'hv-button hv-white hv-full');
+ }else if(o.type==='community-menu'){
+  title=communities.find(c=>c.id===state.community).full;content=`<div class="hv-card hv-list">${[['users','Members'],['list-checks','Community rules'],['link','Invite link'],['arrow-left','Back to Harvest']].map(([ico,label])=>`<button class="hv-list-row cursor-interaction" data-action="${label==='Back to Harvest'?'leave-community':'record-detail'}" data-value="${label}">${icon(ico)}<span class="hv-grow">${label}</span>${icon('chevron-right','hv-chevron')}</button>`).join('')}</div>`;
+ }else if(o.type==='record'){
+  title=o.label;
+  if(o.label==='Your profile'||o.label==='Profile')content=`<div class="hv-row" style="padding-bottom:16px">${avatar()}<div class="hv-column"><strong>Matei Bumb</strong><span class="hv-muted">Harvest Ministry</span></div></div><div class="hv-field"><label>Display name</label><input class="hv-input" value="Matei Bumb" aria-label="Display name"></div>`;
+  else if(o.label==='Community rules')content='<p>Be respectful, encourage one another, and protect members’ privacy.</p>';
+  else content=`<div class="hv-card"><span class="hv-tag hv-good">Workspace preview</span><h3 style="margin:12px 0 7px">${escape(o.label)}</h3><p class="hv-muted">Last updated today · Harvest Ministry</p></div>${o.text?`<p style="margin-top:14px">${escape(o.text)}</p>`:''}`;
+  footer=button('Done','close-overlay','','hv-button hv-white hv-full');
+ }else if(o.type==='ai-history'){
+  title='Your conversations';content=`<div class="hv-card hv-list">${['Memory','Updates','Routines'].map(label=>`<button class="hv-list-row cursor-interaction" data-action="record-detail" data-value="${label}">${icon('sparkles')}<span class="hv-grow">${label}</span>${icon('chevron-right','hv-chevron')}</button>`).join('')}</div>${section('Recent')}${state.aiMessages.length?state.aiMessages.map(msg=>button(escape(msg),'close-overlay','','hv-list-row')).join(''):empty('message-circle','No conversations yet','Start a chat from the assistant.')}`;
+ }else if(o.type==='manage-community'){
+  const c=communities.find(x=>x.id===o.id);title=c.full;content=`<div class="hv-card hv-list">${['Access & pricing','Members & roles','Channels','Moderation','Settings'].map(x=>`<button class="hv-list-row cursor-interaction" data-action="record-detail" data-value="${x}">${icon('settings-2')}<span class="hv-grow">${x}</span>${icon('chevron-right','hv-chevron')}</button>`).join('')}</div>`;footer=button('Open community','open-community',c.id,'hv-button hv-white hv-full');
+ }
+ modalHost.innerHTML=`<div class="hv-sheet-shade" data-action="close-overlay"><section class="hv-sheet" role="dialog" aria-modal="true" aria-labelledby="hv-dialog-title"><div class="hv-sheet-handle"></div><div class="hv-sheet-head"><h2 id="hv-dialog-title" class="hv-sheet-title">${escape(title)}</h2>${circle('x','close-overlay','Close')}</div><div class="hv-sheet-body">${content}<div class="hv-error" role="alert" ${state.formError?'':'hidden'}>${escape(state.formError)}</div></div>${footer?`<div class="hv-sheet-footer">${footer}</div>`:''}</section></div>`;
+}
+function modalError(text){state.formError=text;const err=modalHost.querySelector('.hv-error');if(err){err.hidden=false;err.textContent=text;err.scrollIntoView({block:'nearest'});}}
+function newPost(text=''){
+ state.page='editor';state.overlay=null;state.editorPlatform='shared';state.edit=seedPost(null,text,[...schedule().accounts],{date:'Just now'});state.edit.fromQueue=false;render();
+}
+function editPost(id){
+ const p=state.drafts.find(x=>x.id===id)||state.queued.find(x=>x.id===id);if(!p)return;
+ state.edit=clone(p);state.edit.fromQueue=state.queued.some(x=>x.id===id);if(p.scheduleId)state.activeSchedule=p.scheduleId;state.page='editor';state.overlay=null;state.editorPlatform='shared';render();
+}
+function navigate(nav,primary=null,secondary=null){
+ state.nav=nav;state.primary=primary||Object.keys(navs[nav])[0];state.secondary=secondary||navs[nav][state.primary][0];state.page='main';state.overlay=null;state.community=null;state.conversation=null;render();
+}
+function saveDraft(){
+ const p=clone(state.edit);if(!p)return;
+ p.id=p.id||uid();p.date='Just now';p.scheduleId=state.activeSchedule;delete p.error;delete p.fromQueue;
+ state.queued=state.queued.filter(x=>x.id!==p.id);
+ const idx=state.drafts.findIndex(x=>x.id===p.id);if(idx>=0)state.drafts[idx]=p;else state.drafts.unshift(p);
+ state.edit=null;state.overlay=null;state.page='main';state.nav='Publish';state.primary='Social';state.secondary='Publish';render();flash('Draft saved');
+}
+function validatePost(now=false){
+ const e=state.edit;if(!e.selected.length)return 'Select at least one account.';
+ for(const id of e.selected){const texts=e.custom[id]||e.shared;if(!texts.some(x=>x.trim())&&!e.media.length)return 'Add some text or an attachment before scheduling.';if(texts.some(t=>Array.from(t).length>platform(id).limit))return 'Your '+platform(id).name+' post is over the preview character limit.';}
+ if(e.selected.includes('youtube')){if(!e.title.trim())return 'Add a short title for YouTube in Post settings.';if(!e.media.some(m=>m.type.startsWith('video/')))return 'Add a video attachment for YouTube.';}
+ if(!now&&state.dateChoice==='custom'&&(!state.customDate||!state.customTime))return 'Choose a date and time.';
+ if(!now&&state.dateChoice==='custom'&&state.customDate<'2026-11-28')return 'Choose a future date.';
+ if(!now&&state.dateChoice==='queue'&&!nextSlotLabel())return 'Add an active posting time to this schedule.';
+ return '';
+}
+function confirmPost(now=false){
+ const error=validatePost(now);if(error){modalError(error);return;}
+ const p=clone(state.edit);p.id=p.id||uid();delete p.error;delete p.fromQueue;p.scheduleId=state.activeSchedule;
+ p.date=now?'Just now':state.dateChoice==='queue'?nextSlotLabel():new Intl.DateTimeFormat('en',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(state.customDate+'T12:00:00Z'))+' · '+state.customTime;
+ state.drafts=state.drafts.filter(x=>x.id!==p.id);state.queued=state.queued.filter(x=>x.id!==p.id);
+ if(now)state.sent.unshift(p);else state.queued.unshift(p);
+ state.edit=null;state.overlay=null;state.page='main';state.nav='Publish';state.primary='Social';state.secondary='Scheduled';render();flash(now?'Preview post moved to Sent':'Post added to your preview queue');
+}
+function showSettings(){state.settingsDraft=clone(schedule());state.page='settings';state.overlay=null;render();}
+function refreshModalPreservingScroll(){const top=modalHost.querySelector('.hv-sheet-body')?.scrollTop||0;renderOverlay();refreshIcons();const el=modalHost.querySelector('.hv-sheet-body');if(el)el.scrollTop=top;}
+function addThread(){if(state.editorPlatform!=='shared'&&!state.edit.custom[state.editorPlatform])state.edit.custom[state.editorPlatform]=[...state.edit.shared];currentTexts().push('');render(true);const fields=body.querySelectorAll('.hv-post-text');fields[fields.length-1]?.focus({preventScroll:true});fields[fields.length-1]?.scrollIntoView({block:'nearest'});}
+root.addEventListener('click',event=>{
+ const el=event.target.closest('[data-action]');if(!el||!root.contains(el))return;
+ if(el.classList.contains('hv-sheet-shade')&&event.target!==el)return;
+ const a=el.dataset.action,v=el.dataset.value||'';
+ if(a==='nav'){navigate(v);}
+ else if(a==='primary'){state.primary=v;state.secondary=navs[state.nav][v][0];state.page='main';render();}
+ else if(a==='secondary'){state.secondary=v;state.page='main';render();}
+ else if(a==='jump'){if(state.nav==='Home'&&state.primary==='Overview'){state.primary='Office';}state.secondary=v;state.page='main';render();}
+ else if(a==='back-main'){state.page='main';state.overlay=null;state.settingsDraft=null;render();}
+ else if(a==='profile'){openOverlay('profile');}
+ else if(a==='profile-action'){if(v==='Connected accounts'){showSettings();}else if(v==='Notifications'){closeOverlay();navigate('Home','Overview','Dashboard');state.notificationsAll=true;render();}else openOverlay('record',{label:v});}
+ else if(a==='search'){state.page='search';state.globalQuery='';render();body.querySelector('input')?.focus({preventScroll:true});}
+ else if(a==='search-result'){navigate(...v.split('|'));}
+ else if(a==='new-post'){newPost();}
+ else if(a==='edit-post'){editPost(v);}
+ else if(a==='close-editor'){if(state.edit.shared.some(x=>x.trim())||Object.keys(state.edit.custom).length||state.edit.media.length)openOverlay('close-editor');else{state.edit=null;state.page='main';render();}}
+ else if(a==='discard-editor'){state.edit=null;state.page='main';state.overlay=null;render();}
+ else if(a==='save-draft'){saveDraft();}
+ else if(a==='all-drafts'){state.allDrafts=!state.allDrafts;render(true);}
+ else if(a==='dismiss-error'){delete state.drafts.find(x=>x.id===v).error;render(true);}
+ else if(a==='show-drafts'){state.secondary='Publish';state.allDrafts=true;render();}
+ else if(a==='platform'){state.editorPlatform=v;render(true);}
+ else if(a==='customize'){state.edit.custom[state.editorPlatform]=[...state.edit.shared];render(true);body.querySelector('.hv-post-text')?.focus({preventScroll:true});}
+ else if(a==='reset-shared'){delete state.edit.custom[state.editorPlatform];render(true);flash('Reset to your shared post');}
+ else if(a==='add-thread'){addThread();}
+ else if(a==='remove-thread'){if(state.editorPlatform!=='shared'&&!state.edit.custom[state.editorPlatform])state.edit.custom[state.editorPlatform]=[...state.edit.shared];const texts=currentTexts();if(texts.length>1)texts.splice(Number(v),1);render(true);}
+ else if(a==='accounts'){openOverlay('accounts');}
+ else if(a==='toggle-account'){
+  if(!state.connected.includes(v)){flash('Connect this account in Scheduling settings');return;}
+  const ids=state.edit.selected;state.edit.selected=ids.includes(v)?ids.filter(x=>x!==v):[...ids,v];
+  if(state.editorPlatform!=='shared'&&!state.edit.selected.includes(state.editorPlatform))state.editorPlatform='shared';
+  renderHeader();refreshModalPreservingScroll();refreshIcons();
+ }
+ else if(a==='media'){openOverlay('media');}
+ else if(a==='remove-media'){state.edit.media.splice(Number(v),1);render(true);}
+ else if(a==='post-settings'){openOverlay('post-settings');}
+ else if(a==='post-toggle'){state.edit[v]=!state.edit[v];refreshModalPreservingScroll();}
+ else if(a==='open-schedule'){state.dateChoice='queue';openOverlay('schedule-post');}
+ else if(a==='date-choice'){state.dateChoice=v;refreshModalPreservingScroll();}
+ else if(a==='confirm-schedule'){confirmPost();}
+ else if(a==='publish-now'){confirmPost(true);}
+ else if(a==='scheduling'){showSettings();}
+ else if(a==='schedule-picker'){state.schedulePickerReturn=state.overlay?.type==='schedule-post'?'schedule-post':state.page;openOverlay('schedule-picker');}
+ else if(a==='choose-schedule'){
+  state.activeSchedule=v;if(state.page==='settings')state.settingsDraft=clone(schedule());
+  if(state.schedulePickerReturn==='schedule-post'){openOverlay('schedule-post');renderHeader();refreshIcons();}
+  else{state.overlay=null;render(state.page==='settings');}
+ }
+ else if(a==='new-schedule'){
+  state.newScheduleDraft={id:uid(),name:'',timezone:schedule().timezone,natural:true,accounts:[...schedule().accounts],slots:[{time:'09:00',days:[1,2,3,4,5]}]};openOverlay('new-schedule');
+ }
+ else if(a==='new-schedule-account'){const arr=state.newScheduleDraft.accounts;state.newScheduleDraft.accounts=arr.includes(v)?arr.filter(x=>x!==v):[...arr,v];refreshModalPreservingScroll();}
+ else if(a==='new-slot-day'){const arr=state.newScheduleDraft.slots[0].days,n=Number(v);state.newScheduleDraft.slots[0].days=arr.includes(n)?arr.filter(x=>x!==n):[...arr,n];refreshModalPreservingScroll();}
+ else if(a==='save-new-schedule'){
+  const sd=state.newScheduleDraft;
+  if(!sd.name.trim()){modalError('Give your schedule a name.');return;}
+  if(!sd.accounts.length){modalError('Select at least one account.');return;}
+  if(!sd.slots[0].time||!sd.slots[0].days.length){modalError('Choose a posting time and at least one day.');return;}
+  sd.name=sd.name.trim();state.schedules.push(clone(sd));state.activeSchedule=sd.id;
+  if(state.page==='settings')state.settingsDraft=clone(sd);
+  if(state.schedulePickerReturn==='schedule-post')openOverlay('schedule-post');else {state.overlay=null;render();}
+  flash('Schedule created');
+ }
+ else if(a==='timezone'){openOverlay('timezone');}
+ else if(a==='select-timezone'){state.settingsDraft.timezone=v;state.overlay=null;render(true);}
+ else if(a==='natural-toggle'){state.settingsDraft.natural=!state.settingsDraft.natural;render(true);}
+ else if(a==='add-slot'){state.settingsDraft.slots.push({time:'12:00',days:[1,2,3,4,5]});render(true);}
+ else if(a==='remove-slot'){state.settingsDraft.slots.splice(Number(v),1);render(true);}
+ else if(a==='slot-day'){const [i,d]=v.split(':').map(Number),arr=state.settingsDraft.slots[i].days;state.settingsDraft.slots[i].days=arr.includes(d)?arr.filter(x=>x!==d):[...arr,d];render(true);}
+ else if(a==='save-settings'){
+  if(state.settingsDraft.slots.some(x=>!x.time||!x.days.length)){flash('Choose a time and days for each posting slot');return;}
+  const i=state.schedules.findIndex(x=>x.id===state.settingsDraft.id);state.schedules[i]=clone(state.settingsDraft);state.settingsDraft=null;state.page='main';state.nav='Publish';state.primary='Social';state.secondary='Scheduled';render();flash('Scheduling preferences saved');
+ }
+ else if(a==='connect-account'){openOverlay('connect-account',{platform:v});}
+ else if(a==='confirm-connect'){state.connected=state.connected.includes(v)?state.connected.filter(x=>x!==v):[...state.connected,v];state.overlay=null;render(true);flash('Demo account updated');}
+ else if(a==='analytics-platform'){state.analyticsPlatform=v;render(true);}
+ else if(a==='date-range'){openOverlay('date-range');}
+ else if(a==='set-range'){state.range=v;state.overlay=null;render(true);}
+ else if(a==='metric-detail'){openOverlay('metric-detail',{label:v});}
+ else if(a==='post-insights'){openOverlay('record',{label:v,text:'Views: 3,024 · Likes: 42 · Shares: 8'});}
+ else if(a==='view-sent'){const p=state.sent.find(x=>x.id===v);openOverlay('record',{label:'Published post',text:p?.shared.join('\n')||''});}
+ else if(a==='use-idea'){newPost('Faithfulness often starts with the small thing right in front of you.');}
+ else if(a==='quick-create'){state.query='';openOverlay('quick-create');}
+ else if(a==='quick-kind'||a==='create-module'){
+  const moduleNames={Products:'Digital product',Contacts:'Contact',Calendar:'Appointment',Tasks:'Task',Campaigns:'Campaign',Communities:'Community',Forms:'Form'};
+  if(v==='Social post'||v==='Publish'){newPost();return;}
+  state.quickKind=moduleNames[v]||v;state.quickName='';state.quickDesc='';state.quickPrice='';openOverlay('quick-form');
+ }
+ else if(a==='save-item'){
+  if(!state.quickName?.trim()){modalError('Add a name to save your draft.');return;}
+  if(state.quickPrice&&(!Number.isFinite(Number(state.quickPrice))||Number(state.quickPrice)<0)){modalError('Enter a valid price.');return;}
+  const item={kind:state.quickKind,name:state.quickName.trim(),description:state.quickDesc,price:state.quickPrice};state.saved.push(item);
+  const mapping={Contact:'Contacts',Task:'Tasks',Appointment:'Calendar',Document:'Documents',Course:'Products','Digital product':'Products',Campaign:'Campaign'};const target=mapping[item.kind]||'Activity';
+  if(target!=='Tasks'){sampleRecords[target]=[[item.name,item.kind+' · Draft',item.price?'€'+item.price:''],...(sampleRecords[target]||[])];}
+  state.overlay=null;render(true);flash(item.kind+' draft saved');
+ }
+ else if(a==='read-notifications'){state.notificationsRead=true;render(true);}
+ else if(a==='notifications-all'){state.notificationsAll=!state.notificationsAll;render(true);}
+ else if(a==='record-detail'){openOverlay('record',{label:v});}
+ else if(a==='your-access'){navigate('Store','Your access','All');}
+ else if(a==='open-community'){state.community=v;state.page='main';state.overlay=null;state.communityTab='Chat';state.conversation=null;render();}
+ else if(a==='leave-community'){state.community=null;state.conversation=null;state.overlay=null;render();}
+ else if(a==='community-tab'){state.communityTab=v;state.conversation=null;render();}
+ else if(a==='community-menu'){openOverlay('community-menu');}
+ else if(a==='community-search'){state.page='search';state.globalQuery='Communities';render();}
+ else if(a==='conversation'){state.conversation=v;render();}
+ else if(a==='close-conversation'){state.conversation=null;render();}
+ else if(a==='rsvp'){state.rsvp=!state.rsvp;render(true);}
+ else if(a==='like'){state.likes=state.likes.includes(v)?state.likes.filter(x=>x!==v):[...state.likes,v];render(true);}
+ else if(a==='manage-community'){openOverlay('manage-community',{id:v});}
+ else if(a==='new-forum'){state.quickKind='Community post';state.quickName='';state.quickDesc='';openOverlay('quick-form');}
+ else if(a==='ai-prompt'){const input=body.querySelector('[name=message]');input.value=v;input.focus({preventScroll:true});}
+ else if(a==='ai-history'){openOverlay('ai-history');}
+ else if(a==='new-ai'){state.aiMessages=[];render();}
+ else if(a==='automation-toggle'){el.setAttribute('aria-checked',el.getAttribute('aria-checked')==='true'?'false':'true');}
+ else if(a==='inbox-message'){openOverlay('record',{label:v,text:'Thanks for reaching out. We’re glad you’re here.'});}
+ else if(a==='close-overlay'){
+  const hadEdit=state.page==='editor';closeOverlay();if(hadEdit){const y=body.scrollTop;renderHeader();renderBody();renderBottom();refreshIcons();body.scrollTop=y;}
+ }
+});
+root.addEventListener('input',event=>{
+ const el=event.target,field=el.dataset.field;if(!field)return;
+ if(field==='post-text'){
+  if(state.editorPlatform!=='shared'&&!state.edit.custom[state.editorPlatform])state.edit.custom[state.editorPlatform]=[...state.edit.shared];
+  currentTexts()[Number(el.dataset.index)]=el.value;
+  root.querySelectorAll('.hv-char-count').forEach(e=>e.textContent=counter());
+  root.querySelectorAll('.hv-inline-counter').forEach(e=>e.textContent=counter()+' · '+(state.edit.custom[state.editorPlatform]?'Edits stay on '+platform(state.editorPlatform).name:'Follows your shared post'));
+  if(state.editorPlatform!=='shared'){
+   const txt=body.querySelector('.hv-sync-label');if(txt)txt.textContent='Own version · '+platform(state.editorPlatform).name;
+   const reset=body.querySelector('[data-action=customize]');if(reset){reset.dataset.action='reset-shared';reset.textContent='Reset to shared';}
+   const tab=header.querySelector('.hv-account-tab.hv-on');if(tab&&!tab.querySelector('.hv-custom-dot'))tab.insertAdjacentHTML('beforeend','<span class="hv-custom-dot"></span>');
+  }
+ }
+ else if(field==='global-search'){state.globalQuery=el.value;body.querySelector('#hv-search-results').innerHTML=searchResults();refreshIcons();}
+ else if(field==='quick-search'){state.query=el.value;modalHost.querySelector('#hv-quick-results').innerHTML=quickActions();refreshIcons();}
+ else if(field==='video-title'){state.edit.title=el.value;}
+ else if(field==='first-comment'){state.edit.firstComment=el.value;}
+ else if(field==='schedule-name'){state.newScheduleDraft.name=el.value;}
+ else if(field==='create-name'){state.quickName=el.value;}
+ else if(field==='create-desc'){state.quickDesc=el.value;}
+ else if(field==='create-price'){state.quickPrice=el.value;}
+});
+root.addEventListener('change',event=>{
+ const el=event.target,field=el.dataset.field;if(!field)return;
+ if(field==='task'){state.tasks[Number(el.dataset.index)]=el.checked;render(true);}
+ else if(field==='slot-time'){state.settingsDraft.slots[Number(el.dataset.index)].time=el.value;}
+ else if(field==='new-timezone'){state.newScheduleDraft.timezone=el.value;}
+ else if(field==='new-slot-time'){state.newScheduleDraft.slots[0].time=el.value;}
+ else if(field==='post-date'){state.customDate=el.value;}
+ else if(field==='post-time'){state.customTime=el.value;}
+ else if(field==='media-upload'){
+  const files=Array.from(el.files||[]);for(const file of files){const meta={name:file.name,type:file.type||'application/octet-stream',url:''};state.edit.media.push(meta);if(file.type.startsWith('image/')&&file.size<5*1024*1024){const reader=new FileReader();reader.onload=()=>{meta.url=reader.result;if(state.page==='editor')render(true);};reader.readAsDataURL(file);}}
+  state.overlay=null;render(true);if(files.length)flash(files.length===1?'Attachment added':files.length+' attachments added');
+ }
+});
+root.addEventListener('submit',event=>{
+ event.preventDefault();const form=event.target;const input=form.querySelector('[name=message]');const text=input?.value.trim();if(!text)return;
+ if(form.dataset.form==='ai'){state.aiMessages.push(text);render(true);}
+ else if(form.dataset.form==='community'){state.communityMessages.push({room:state.conversation,text});render(true);}
+});
+root.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){if(state.overlay)closeOverlay();else if(state.page==='search'){state.page='main';render();}}
+ if(event.key==='Tab'&&state.overlay){const nodes=Array.from(modalHost.querySelectorAll('button:not([disabled]),input:not([type=file]),textarea,select')).filter(el=>el.getClientRects().length);const first=nodes[0],last=nodes[nodes.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}}
+});
+render();
+})();
+</script>
