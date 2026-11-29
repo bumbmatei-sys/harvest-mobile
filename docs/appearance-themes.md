@@ -27,9 +27,9 @@ The exact light/dark color definitions were retrieved from each author's public 
 
 - `appearance-palettes.js` retains the source's semantic color values, converted from hex, HSL or OKLCH to sRGB hex. Taranom's bare HSL triplets are normalized as HSL colors. Discord Linen's published light ring token is missing a closing parenthesis; its normalized color is `#999999`.
 - Amber Hearth and Darkmatter publish identical light/dark color tokens. Their source fonts differ, but mobile typography stays consistent. Both names remain selectable as requested; the color layer intentionally does not invent a difference between them.
-- Source primary fills remain intact. Foreground colors are adjusted only when needed for 4.5:1 contrast on the app's main surfaces or primary controls. Muted text and links are also checked against the surfaces where they appear. The source values remain separately available in the registry.
+- Source primary fills remain intact. Shared body ink targets at least 7:1 contrast and supporting text at least 6:1 across the actual page, raised, selected, field and tinted surfaces. Colored icon/link ink targets at least 5.5:1 across those same surfaces. Solid primary actions retain a paired foreground with at least 4.5:1 contrast. The source values remain separately available in the registry.
 - Raised surfaces, tinted selections and support colors are derived from the chosen palette. Success, warning and error colors retain their meaning across palettes. A dark preset with a white secondary button does not turn every raised panel white.
-- The original approved mobile palette remains the default in Night mode and can be restored with Original. It is separate from the twelve requested optional themes.
+- The original mobile palette remains the default in Night mode and can be restored with Original. It is separate from the twelve requested optional themes and receives the same readability improvements.
 
 ## Interaction and persistence
 
@@ -43,10 +43,16 @@ Validated preferences use `harvest-appearance-v1` in browser storage. App switch
 
 Shared tokens cover the shell, navigation, creation menu, forms, inbox, AI, posts, communities, learning and account screens. Existing colored icon pills keep their roles using theme-aware support colors. Floating navigation's surrounding container stays transparent.
 
+Text primitives explicitly inherit their app context at the scoped root, and Lucide strokes use their computed icon color. This keeps surrounding preview-page styles from replacing a theme's label or icon ink; component-specific and artwork color declarations still take precedence.
+
+Interactive controls use their own paired surface, foreground, selection and boundary tokens. Top navigation pills, lower section pills, bottom navigation, filters, creation choices and learning tabs have visible outlines even when a source theme's card and page colors are identical. Selected fills have at least 1.5:1 contrast against their tracks, accompanied by an inset selection ring of at least 3:1 against the track and selected fill. Control boundaries also meet 3:1 against the page, track and selection. These are paint changes: pill geometry, spacing, icon roles, and the transparent area behind floating navigation are unchanged.
+
 Product/community artwork, dark video stages, document paper and the publishing editor's own page-theme previews keep their intentional colors. Fixed dark event, ministry, livestream and community covers pair their titles, captions and icons with readable light ink in every app mode. The default Bible reader and its App theme preview follow the app; explicit Paper and Sepia reading modes keep their own paired hover and selection colors. Highlight swatch selection uses the surrounding app's foreground for a visible outline in Day and Night.
 
 ## Verification
 
 `tests/appearance.test.mjs` exercises both settings entrances, every theme in both modes, selection states, essential text/button contrast, Original restore, search, navigation/account switching, persistence, invalid preferences and live System changes with listener cleanup. Other UI tests continue to cover the established ministry/personal flows. CSS conversion preserved existing non-color layout declarations.
+
+`tests/control-contrast.test.mjs` additionally checks consuming controls in the mounted DOM using the generated stylesheet with active theme variables resolved to concrete colors. This catches missing CSS bindings and faint selected states that root-token checks alone cannot detect. It is a resolved CSS/DOM regression check; it does not substitute for visual browser review.
 
 Run `npm test` and `npm run build`. Generate a matching in-chat preview with `node scripts/build-harvest.mjs --preview /workspace/harvest-appearance.html --mode ministry --screen appearance`.

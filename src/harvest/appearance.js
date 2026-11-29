@@ -15,7 +15,7 @@ const AppearanceModule = (() => {
  function contrast(a,b){const aa=luminance(a),bb=luminance(b);return (Math.max(aa,bb)+.05)/(Math.min(aa,bb)+.05);}
  function readable(color,backgrounds,minimum=4.5){
   if(backgrounds.every(bg=>contrast(color,bg)>=minimum))return color;
-  const target=['#111111','#ffffff'].sort((a,b)=>Math.min(...backgrounds.map(bg=>contrast(b,bg)))-Math.min(...backgrounds.map(bg=>contrast(a,bg))))[0];
+  const target=['#000000','#ffffff'].sort((a,b)=>Math.min(...backgrounds.map(bg=>contrast(b,bg)))-Math.min(...backgrounds.map(bg=>contrast(a,bg))))[0];
   for(let i=1;i<=100;i++){const next=blend(color,target,i/100);if(backgrounds.every(bg=>contrast(next,bg)>=minimum))return next;}
   return target;
  }
@@ -40,6 +40,22 @@ const AppearanceModule = (() => {
    '--hv-track':blend(surface,fg,dark?.17:.13),'--hv-scrim':dark?'#00000099':'#17202855','--hv-shadow':dark?'#00000040':'#18251e1c'
   };
   if(id==='original'&&dark)Object.assign(tokens,{'--hv-elevated':'#292b2f','--hv-selected':'#373a3e','--hv-fg':'#f0f0f2','--hv-muted':'#a2a4aa','--hv-subtle':'#a2a4aa','--hv-sage':'#a3c8b5','--hv-primary':'#eeefed','--hv-on-primary':'#24272a','--hv-primary-soft':'#2c3a33','--hv-on-primary-soft':'#c3dbca','--hv-blue':'#a6c1d8','--hv-violet':'#c0afd6','--hv-sand':'#d5bd9d','--hv-rose':'#d8a6ab','--hv-blue-soft':'#2b3544','--hv-violet-soft':'#383647','--hv-sand-soft':'#433a31','--hv-rose-soft':'#462e36','--hv-track':'#32363c','--hv-field-bg':'#202328','--hv-outline':'#4b515a'});
+  // Palette card/input colors are not enough to distinguish mobile controls.
+  // Pair the actual surfaces and ink, including the tinted surfaces used by cards.
+  const controlSelected=readable(tokens['--hv-selected'],[surface],1.5);
+  tokens['--hv-selected']=controlSelected;
+  const paintedSurfaces=['bg','surface','elevated','selected','field-bg','primary-soft','blue-soft','violet-soft','sand-soft','rose-soft','success-soft','warning-soft','danger-soft'].map(name=>tokens['--hv-'+name]);
+  tokens['--hv-fg']=readable(tokens['--hv-fg'],paintedSurfaces,7);
+  tokens['--hv-muted']=readable(tokens['--hv-muted'],paintedSurfaces,6);
+  tokens['--hv-subtle']=tokens['--hv-muted'];
+  for(const tone of ['sage','blue','violet','sand','rose','success','warning','danger'])tokens['--hv-'+tone]=readable(tokens['--hv-'+tone],paintedSurfaces,5.5);
+  tokens['--hv-on-primary-soft']=readable(tokens['--hv-on-primary-soft'],[tokens['--hv-primary-soft']],5.5);
+  Object.assign(tokens,{
+   '--hv-control-surface':surface,'--hv-control-selected':controlSelected,
+   '--hv-control-fg':tokens['--hv-fg'],'--hv-control-muted':tokens['--hv-muted'],
+   '--hv-control-border':readable(tokens['--hv-outline'],[bg,surface,elevated,controlSelected],3),
+   '--hv-control-ring':readable(tokens['--hv-sage'],[bg,surface,controlSelected],3)
+  });
   return tokens;
  }
  function apply(){const mode=resolved();root.dataset.appearanceTheme=A.theme;root.dataset.colorMode=mode;root.dataset.colorPreference=A.mode;root.style.colorScheme=mode;for(const [name,value]of Object.entries(tokensFor(A.theme,mode)))root.style.setProperty(name,value);}
