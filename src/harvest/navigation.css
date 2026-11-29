@@ -1,0 +1,12 @@
+#harvest-complete-preview .hv-nav [aria-haspopup="menu"]{-webkit-touch-callout:none;user-select:none}
+#harvest-complete-preview .hv-nav-shortcuts-host{position:absolute;inset:0;z-index:15;pointer-events:none}
+#harvest-complete-preview .hv-nav-shortcuts-dismiss{position:absolute;inset:0;pointer-events:auto;background:transparent}
+#harvest-complete-preview .hv-nav-shortcuts{position:absolute;pointer-events:auto;width:198px;max-width:calc(100% - 24px);padding:7px;background:#25272b;border:1px solid #36393e;border-radius:19px;box-shadow:0 8px 25px #0005}
+#harvest-complete-preview .hv-nav-shortcuts-label{display:block;padding:7px 11px 6px;color:var(--hv-muted);font-size:11px;font-weight:500}
+#harvest-complete-preview .hv-nav-shortcut{display:flex;align-items:center;gap:11px;width:100%;min-height:45px;padding:10px 11px;border-radius:12px;color:#e0e2e5;font-size:13px;line-height:1.4;text-align:left}
+#harvest-complete-preview .hv-nav-shortcut>svg{width:18px;height:18px;stroke-width:1.7;color:#bdc5c6}
+#harvest-complete-preview .hv-nav-shortcut>span{flex:1;min-width:0}
+#harvest-complete-preview .hv-nav-shortcut[aria-checked="true"]{background:#32363a;color:var(--hv-fg)}
+#harvest-complete-preview .hv-nav-shortcut .hv-nav-shortcut-check{width:15px;height:15px;color:var(--hv-sage)}
+#harvest-complete-preview .hv-nav-shortcut:hover{background:#34383b}
+#harvest-complete-preview .hv-nav-shortcut:focus-visible{outline:2px solid var(--hv-sage);outline-offset:-2px}

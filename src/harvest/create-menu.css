@@ -1,0 +1,12 @@
+#harvest-complete-preview .hv-create-groups{display:flex;flex-direction:column;gap:17px;padding:3px 0 7px;min-width:0}
+#harvest-complete-preview .hv-create-group{min-width:0}
+#harvest-complete-preview .hv-create-heading{font-size:11px;font-weight:500;line-height:1.5;color:var(--hv-muted);letter-spacing:.1px;margin:0 0 9px;padding:0 2px}
+#harvest-complete-preview .hv-create-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#harvest-complete-preview .hv-create-pill{display:flex;align-items:center;gap:7px;width:100%;min-width:0;min-height:44px;padding:8px 11px;border:1px solid #35393e;border-radius:24px;background:var(--hv-surface);color:#d5d8dc;font-size:12px;font-weight:500;line-height:1.35;text-align:left;white-space:normal}
+#harvest-complete-preview .hv-create-pill>svg{width:15px;height:15px;flex-shrink:0;stroke-width:1.7;color:var(--create-icon-color,var(--hv-sage))}
+#harvest-complete-preview .hv-create-label{display:block;min-width:0;overflow-wrap:anywhere}
+#harvest-complete-preview .hv-create-pill:hover{background:var(--hv-selected);border-color:#50565d;color:var(--hv-fg)}
+#harvest-complete-preview .hv-create-pill:focus-visible{outline:2px solid var(--create-icon-color,var(--hv-sage));outline-offset:2px}
+#harvest-complete-preview .hv-create-pill:active{background:#3a4145}
+#harvest-complete-preview .hv-create-empty{font-size:12px;line-height:1.7;color:var(--hv-muted);padding:17px 4px;text-align:center}
+@media(max-width:370px){#harvest-complete-preview .hv-create-pill{gap:6px;padding:8px 9px}#harvest-complete-preview .hv-create-grid{gap:7px}}

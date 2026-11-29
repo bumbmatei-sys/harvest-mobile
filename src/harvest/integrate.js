@@ -2,7 +2,14 @@ const allModules=[CoreModule,OfficeModule,PeopleModule,StoreModule,PublishModule
 const baseRenderBody=renderBody,baseRenderHeader=renderHeader,baseRenderBottom=renderBottom,baseRenderOverlay=renderOverlay,baseSearchResults=searchResults;
 communityScreen=function(){return CommunityModule.view();};
 const baseQuickActions=quickActions;
-quickActions=function(){if(state.mode!=='personal')return baseQuickActions();return `<div class="hv-stack">${[['Note','notebook-pen','Capture a thought'],['Community post','messages-square','Share with your community'],['Prayer request','heart-handshake','Let others pray with you'],['Bookmark','bookmark','Save a passage to return to']].filter(([label])=>label.toLowerCase().includes(state.query.toLowerCase())).map(([kind,ico,sub])=>button(icon(ico)+`<span class="hv-grow hv-column"><strong>${kind}</strong><small class="hv-muted">${sub}</small></span>`,'quick-kind',kind,'hv-list-row')).join('')}</div>`;};
+quickActions=function(){
+ const personalActions=[['Note','notebook-pen'],['Community post','messages-square'],['Prayer request','heart-handshake'],['Bookmark','bookmark']];
+ const personalIcons=Object.fromEntries(personalActions),allKinds=[...Object.values(creationGroups).flat(),...personalActions.map(([kind])=>kind)],palette=['sage','blue','violet','sand'];
+ const preferred=state.nav==='Home'?'Office':state.nav,query=String(state.query||'').trim().toLowerCase();
+ const groups=state.mode==='personal'?[['Personal',personalActions.map(([kind])=>kind)]]:Object.entries(creationGroups).sort(([a],[b])=>Number(b===preferred)-Number(a===preferred));
+ const html=groups.map(([name,items])=>{const visible=items.filter(kind=>(name+' '+kind).toLowerCase().includes(query));if(!visible.length)return '';return `<section class="hv-create-group" aria-label="${escape(name)}"><h3 class="hv-create-heading">${escape(name)}</h3><div class="hv-create-grid">${visible.map(kind=>{const tone=palette[Math.max(0,allKinds.indexOf(kind))%palette.length],ico=personalIcons[kind]||creationIcons[kind]||iconMap[kind]||'plus';return button(icon(ico)+`<span class="hv-create-label">${escape(kind)}</span>`,'quick-kind',kind,'hv-create-pill',`style="--create-icon-color:var(--hv-${tone})" aria-label="${escape('Create '+kind)}"`);}).join('')}</div></section>`;}).join('');
+ return `<div class="hv-create-groups">${html||'<p class="hv-create-empty" role="status">No matching actions. Try “post”, “product” or “task”.</p>'}</div>`;
+};
 Object.assign(state,{mode:'ministry',nav:'Home',primary:'Overview',secondary:'Dashboard',page:'main',community:null,overlay:null});
 navs.People.CRM=navs.People.CRM.filter(tab=>tab!=='Forms');
 if(!navs.Publish.Website.includes('Analytics'))navs.Publish.Website.push('Analytics');

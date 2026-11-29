@@ -6,8 +6,9 @@ import { createHash } from "node:crypto";
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const source = path.join(repo, "src", "harvest");
 const generated = path.join(source, "generated");
-const cssModules = ["common", "office", "people", "store", "publish", "core", "community"];
-const jsModules = [...cssModules, "shared", "integrate"];
+const featureModules = ["common", "office", "people", "store", "publish", "core", "community"];
+const cssModules = [...featureModules, "create-menu", "navigation"];
+const jsModules = [...featureModules, "shared", "integrate", "navigation"];
 const files = ["base.html", ...cssModules.map((name) => `${name}.css`), ...jsModules.map((name) => `${name}.js`)];
 const input = new Map(await Promise.all(files.map(async (name) => [name, await readFile(path.join(source, name), "utf8")])));
 
@@ -112,3 +113,20 @@ for (const [name, text] of [
   ["styles.css", css], ["sources.json", JSON.stringify(manifest, null, 2) + "\n"],
 ]) await writeFile(path.join(generated, name), text);
 console.log(`Generated Harvest from ${input.size} editable source files.`);
+
+const previewFlag = process.argv.indexOf("--preview");
+if (previewFlag !== -1) {
+  const destination = process.argv[previewFlag + 1];
+  if (!destination) throw new Error("--preview requires an HTML output path.");
+  const previewId = "harvest-mobile-shortcuts-preview";
+  const scopePreview = (text) => text.replaceAll("harvest-mobile-revised-preview", previewId);
+  const previewRuntime = scopePreview(runtime.replace("export function mountHarvest", "function mountHarvest"));
+  const preview = scopePreview(shell) + "\n<style>\n" + scopePreview(css) + "\n</style>\n<script>\n(() => {\n" + previewRuntime + `\nmountHarvest(document.getElementById(${JSON.stringify(previewId)}), {
+  renderIcons: (_root, options) => globalThis.lucide?.createIcons(options)
+});
+})();
+</script>\n`;
+  if (Buffer.byteLength(preview) >= 1_000_000) throw new Error("Inline preview exceeds 1 MB.");
+  await writeFile(path.resolve(destination), preview);
+  console.log(`Wrote interactive preview (${Buffer.byteLength(preview)} bytes).`);
+}

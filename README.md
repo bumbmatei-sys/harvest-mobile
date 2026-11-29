@@ -28,4 +28,14 @@ npm start
 
 `scripts/build-harvest.mjs` combines those editable modules into ordinary JavaScript and CSS imports. `src/components/harvest-app.tsx` mounts them directly inside React, with a typed boundary and complete event/timer cleanup for route changes and Strict Mode. Icons are bundled locally and rendered only inside the mounted app.
 
+`create-menu.css` styles the two-column creation pills. `navigation.js` and `navigation.css` add bottom-tab shortcuts: hold a tab to choose one of its primary sections. Regular taps still navigate directly. Right-click and Arrow Up provide desktop and keyboard access; Escape or an outside tap dismisses the menu. Tabs with a single primary section open directly.
+
+To generate an in-chat HTML fragment from exactly the same source:
+
+```sh
+node scripts/build-harvest.mjs --preview /absolute/path/harvest-preview.html
+```
+
+The fragment uses the chat host's Lucide icons. The Next.js app continues to bundle its own icons.
+
 The app uses local sample data. Drafts and supported workspace data persist in browser storage. Social publishing, messages, payments, account connections, and AI responses in this prototype do not contact live services.
