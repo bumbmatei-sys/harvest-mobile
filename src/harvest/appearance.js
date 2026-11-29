@@ -53,8 +53,8 @@ const AppearanceModule = (() => {
   Object.assign(tokens,{
    '--hv-control-surface':surface,'--hv-control-selected':controlSelected,
    '--hv-control-fg':tokens['--hv-fg'],'--hv-control-muted':tokens['--hv-muted'],
-   '--hv-control-border':readable(tokens['--hv-outline'],[bg,surface,elevated,controlSelected],3),
-   '--hv-control-ring':readable(tokens['--hv-sage'],[bg,surface,controlSelected],3)
+   '--hv-control-border':readable(blend(surface,tokens['--hv-fg'],.08),[bg,surface,elevated],1.5),
+   '--hv-control-ring':readable(blend(controlSelected,tokens['--hv-sage'],.12),[surface,controlSelected],1.6)
   });
   return tokens;
  }

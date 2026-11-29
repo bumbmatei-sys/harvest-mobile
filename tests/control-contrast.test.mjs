@@ -106,7 +106,10 @@ function setup(mode) {
     const candidates = [];
     if (parseFloat(css(el).borderTopWidth) > 0 && css(el).borderTopStyle !== "none") candidates.push(rgba(paint(el, "border-top-color")));
     for (const color of paint(el, "box-shadow").match(/#[a-f\d]{3,8}\b|rgba?\([^)]*\)/gi) || []) candidates.push(rgba(color));
-    assert.ok(candidates.some(color => ratio(composite(color, background(el)), targetBackground) >= 3), `${label}: a visible border/ring must reach 3:1`);
+    assert.ok(candidates.some(color => {
+      const contrast = ratio(composite(color, background(el)), targetBackground);
+      return contrast >= 1.4 && contrast <= 3;
+    }), `${label}: a soft border/ring must stay visible without dominating the control`);
   }
   const element = (action, value) => root.querySelector(`[data-action="${action}"]${value === undefined ? "" : `[data-value="${value}"]`}`);
   const click = (action, value) => { const el = element(action, value); assert.ok(el, `Missing ${action}: ${value}`); el.click(); reset(); };
