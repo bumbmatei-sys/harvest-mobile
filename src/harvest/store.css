@@ -71,9 +71,10 @@
 #harvest-complete-preview .st-community-admin>svg,#harvest-complete-preview .st-community-card>svg{width:17px;height:17px;color:var(--hv-muted)}
 #harvest-complete-preview .st-community-symbol{width:47px;height:49px;flex:none;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#405449,#2c3b33);color:#c2d9c9}
 #harvest-complete-preview .st-community-symbol>svg{width:23px;height:23px;stroke-width:1.5}
-#harvest-complete-preview .st-community-hero{text-align:center;padding:18px 12px 20px;border-radius:16px;background:linear-gradient(150deg,#2c3b33,#22252c);margin-bottom:14px}
-#harvest-complete-preview .st-community-hero>svg{width:32px;height:32px;color:var(--hv-sage);margin-bottom:12px}
+#harvest-complete-preview .st-community-hero{text-align:center;padding:18px 12px 20px;border-radius:16px;background:linear-gradient(150deg,#2c3b33,#22252c);color:#f0f0f2;margin-bottom:14px}
+#harvest-complete-preview .st-community-hero>svg{width:32px;height:32px;color:#a3c8b5;margin-bottom:12px}
 #harvest-complete-preview .st-community-hero h2{font-size:19px;margin-bottom:6px}
+#harvest-complete-preview .st-community-hero .hv-muted{color:#a2a4aa}
 #harvest-complete-preview .st-learning-card{padding:13px;text-align:left}
 #harvest-complete-preview .st-learning-card .st-cover{width:47px;height:51px}
 #harvest-complete-preview .st-learning-card strong{font-size:13px}

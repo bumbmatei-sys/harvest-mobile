@@ -43,7 +43,7 @@ Validated preferences use `harvest-appearance-v1` in browser storage. App switch
 
 Shared tokens cover the shell, navigation, creation menu, forms, inbox, AI, posts, communities, learning and account screens. Existing colored icon pills keep their roles using theme-aware support colors. Floating navigation's surrounding container stays transparent.
 
-Product/community artwork, dark video stages, document paper and the publishing editor's own page-theme previews keep their intentional colors. The default Bible reader follows the app; explicit Paper and Sepia reading modes remain independent.
+Product/community artwork, dark video stages, document paper and the publishing editor's own page-theme previews keep their intentional colors. Fixed dark event, ministry, livestream and community covers pair their titles, captions and icons with readable light ink in every app mode. The default Bible reader and its App theme preview follow the app; explicit Paper and Sepia reading modes keep their own paired hover and selection colors. Highlight swatch selection uses the surrounding app's foreground for a visible outline in Day and Night.
 
 ## Verification
 
