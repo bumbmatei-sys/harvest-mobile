@@ -23,7 +23,14 @@ const AppearanceModule = (() => {
   const p=palette(id)[mode],dark=mode==='dark',bg=p.background,surface=p.card;
   const fg=readable(p.foreground,[bg,surface]),muted=readable(p['muted-foreground']||fg,[bg,surface]);
   const primary=p.primary,onPrimary=readable(p['primary-foreground']||fg,[primary]);
-  const soft=blend(surface,primary,dark?.18:.10),selected=blend(surface,primary,dark?.15:.12);
+  // Keep the primary hue in selected fills. Raising contrast by mixing the fill with
+  // black/white after tinting made different themes converge on the same gray.
+  const accentSeed=readable(primary,[surface],3);
+  const soft=blend(surface,primary,id==='original'?(dark?.18:.10):(dark?.23:.16)),selected=blend(surface,primary,dark?.15:.12);
+  function accentSelection(){
+   for(let n=18;n<=100;n++){const tint=blend(surface,accentSeed,n/100);if(contrast(tint,surface)>=1.5)return tint;}
+   return accentSeed;
+  }
   const elevated=id==='original'&&dark?'#292b2f':blend(surface,fg,dark?.045:.025);
   const backgrounds=[bg,surface,elevated,selected,soft];
   const tone=c=>{const tint=blend(surface,c,dark?.16:.09);return {fg:readable(c,[...backgrounds,tint]),soft:tint};};
@@ -42,7 +49,7 @@ const AppearanceModule = (() => {
   if(id==='original'&&dark)Object.assign(tokens,{'--hv-elevated':'#292b2f','--hv-selected':'#373a3e','--hv-fg':'#f0f0f2','--hv-muted':'#a2a4aa','--hv-subtle':'#a2a4aa','--hv-sage':'#a3c8b5','--hv-primary':'#eeefed','--hv-on-primary':'#24272a','--hv-primary-soft':'#2c3a33','--hv-on-primary-soft':'#c3dbca','--hv-blue':'#a6c1d8','--hv-violet':'#c0afd6','--hv-sand':'#d5bd9d','--hv-rose':'#d8a6ab','--hv-blue-soft':'#2b3544','--hv-violet-soft':'#383647','--hv-sand-soft':'#433a31','--hv-rose-soft':'#462e36','--hv-track':'#32363c','--hv-field-bg':'#202328','--hv-outline':'#4b515a'});
   // Palette card/input colors are not enough to distinguish mobile controls.
   // Pair the actual surfaces and ink, including the tinted surfaces used by cards.
-  const controlSelected=readable(tokens['--hv-selected'],[surface],1.5);
+  const controlSelected=id==='original'?readable(tokens['--hv-selected'],[surface],1.5):accentSelection();
   tokens['--hv-selected']=controlSelected;
   const paintedSurfaces=['bg','surface','elevated','selected','field-bg','primary-soft','blue-soft','violet-soft','sand-soft','rose-soft','success-soft','warning-soft','danger-soft'].map(name=>tokens['--hv-'+name]);
   tokens['--hv-fg']=readable(tokens['--hv-fg'],paintedSurfaces,7);
@@ -55,6 +62,15 @@ const AppearanceModule = (() => {
    '--hv-control-fg':tokens['--hv-fg'],'--hv-control-muted':tokens['--hv-muted'],
    '--hv-control-border':readable(blend(surface,tokens['--hv-fg'],.08),[bg,surface,elevated],1.5),
    '--hv-control-ring':readable(blend(controlSelected,tokens['--hv-sage'],.12),[surface,controlSelected],1.6)
+  });
+  // Theme symbolic community marks with paired, palette-derived inks and fills.
+  // Real cover images and media keep their own colors.
+  const tileSeeds=[primary,p['chart-2']||primary,p['chart-3']||p['secondary']||primary,p['chart-4']||primary];
+  tileSeeds.forEach((seed,i)=>{
+   const fill=blend(surface,seed,dark?.34:.26);
+   tokens[`--hv-tile-${i}`]=fill;
+   tokens[`--hv-tile-ink-${i}`]=readable(seed,[fill],4.5);
+   tokens[`--hv-tile-border-${i}`]=blend(fill,seed,.20);
   });
   return tokens;
  }

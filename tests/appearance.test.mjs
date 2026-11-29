@@ -213,3 +213,28 @@ test("invalid saved appearance data falls back to Original Night without blockin
     } finally { app.close(); }
   }
 });
+
+
+test("selected controls and symbolic community colors express the chosen palette", () => {
+  for (const mode of ["ministry", "personal"]) {
+    const app = setup(mode);
+    try {
+      app.openAppearance();
+      for (const appearance of ["light", "dark"]) {
+        app.click("appearance-mode", appearance);
+        const signatures = new Set();
+        for (const theme of themeIds) {
+          app.click("appearance-theme", theme);
+          const selectedFill = app.property("--hv-control-selected");
+          assert.ok(contrast(selectedFill, app.property("--hv-control-surface")) >= 1.5);
+          signatures.add([selectedFill, ...[0, 1, 2, 3].map(i => app.property(`--hv-tile-${i}`))].join("|"));
+          for (const i of [0, 1, 2, 3]) assert.ok(contrast(app.property(`--hv-tile-ink-${i}`), app.property(`--hv-tile-${i}`)) >= 4.5, `${mode}/${theme}/${appearance}: community tile ${i}`);
+          if (theme === "claude") { const [r,g,b] = rgb(selectedFill); assert.ok(r > g && g > b, "Claude retains a warm selected fill"); }
+          if (theme === "supabase") { const [r,g,b] = rgb(selectedFill); assert.ok(g > r && g > b, "Supabase retains its green selected fill"); }
+          if (theme === "indigo-mono") { const [r,g,b] = rgb(selectedFill); assert.ok(b > g && b > r, "Indigo retains its blue selected fill"); }
+        }
+        assert.equal(signatures.size, 11, "The only duplicate is the identical Amber Hearth / Darkmatter source palette");
+      }
+    } finally { app.close(); }
+  }
+});

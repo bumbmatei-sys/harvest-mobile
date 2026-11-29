@@ -22,7 +22,7 @@
 #harvest-complete-preview .ap-mini-system .ap-mini-lines>span{background:#ffffff}
 #harvest-complete-preview .ap-mode-label{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;min-height:37px;color:var(--hv-muted)}
 #harvest-complete-preview .ap-mode-label svg{width:13px;height:13px}
-#harvest-complete-preview .ap-mode-choice.ap-is-selected .ap-mini,#harvest-complete-preview .ap-theme-choice.ap-is-selected .ap-mini{border-color:var(--hv-sage);box-shadow:0 0 0 2px var(--hv-sage)}
+#harvest-complete-preview .ap-mode-choice.ap-is-selected .ap-mini,#harvest-complete-preview .ap-theme-choice.ap-is-selected .ap-mini{border-color:var(--hv-sage);box-shadow:0 0 0 1px var(--hv-sage)}
 #harvest-complete-preview .ap-is-selected .ap-mode-label,#harvest-complete-preview .ap-is-selected .ap-theme-label{color:var(--hv-sage)}
 #harvest-complete-preview .ap-system-note{font-size:11px;color:var(--hv-muted);padding-top:3px;text-align:center}
 #harvest-complete-preview .ap-original{display:flex;align-items:center;gap:5px;min-height:33px;padding:0 2px;color:var(--hv-muted);font-size:11px}
@@ -59,3 +59,12 @@
 #harvest-complete-preview .hv-phone .hv-section-dock>.hv-fab{background:var(--hv-control-selected);border-color:var(--hv-control-border);color:var(--hv-control-fg)}
 #harvest-complete-preview .hv-phone :is(input,textarea)::placeholder{color:var(--hv-muted);opacity:1}
 @media(max-width:350px){#harvest-complete-preview .ap-mode-grid{gap:7px}#harvest-complete-preview .ap-mini{padding:7px}#harvest-complete-preview .ap-mini-lines{left:7px;top:9px}#harvest-complete-preview .ap-mini-dot{right:7px;bottom:8px;width:13px;height:13px}#harvest-complete-preview .ap-theme-grid{gap:14px 12px}#harvest-complete-preview .ap-theme-label{font-size:11px}#harvest-complete-preview .ap-selection-status{flex-wrap:wrap;gap:3px}}
+
+/* Symbolic UI artwork follows the selected palette; Original keeps its approved look. */
+#harvest-complete-preview:not([data-appearance-theme="original"]) .hv-phone :is(.pc-tone-0,.hv-community-shortcut .hv-cover-icon.pc-tone-0){background:var(--hv-tile-0);color:var(--hv-tile-ink-0);border-color:var(--hv-tile-border-0)}
+#harvest-complete-preview:not([data-appearance-theme="original"]) .hv-phone :is(.pc-tone-1,.hv-community-shortcut .hv-cover-icon.pc-tone-1){background:var(--hv-tile-1);color:var(--hv-tile-ink-1);border-color:var(--hv-tile-border-1)}
+#harvest-complete-preview:not([data-appearance-theme="original"]) .hv-phone :is(.pc-tone-2,.hv-community-shortcut .hv-cover-icon.pc-tone-2){background:var(--hv-tile-2);color:var(--hv-tile-ink-2);border-color:var(--hv-tile-border-2)}
+#harvest-complete-preview:not([data-appearance-theme="original"]) .hv-phone :is(.pc-tone-3,.hv-community-shortcut .hv-cover-icon.pc-tone-3){background:var(--hv-tile-3);color:var(--hv-tile-ink-3);border-color:var(--hv-tile-border-3)}
+#harvest-complete-preview:not([data-appearance-theme="original"]) .hv-phone .hv-brand{background:var(--hv-primary-soft);color:var(--hv-on-primary-soft);border-color:var(--hv-control-border)}
+#harvest-complete-preview:not([data-appearance-theme="original"]) .hv-phone .hv-section-dock>.hv-fab{background:var(--hv-primary);color:var(--hv-on-primary);border-color:var(--hv-control-border);box-shadow:0 2px 7px var(--hv-shadow)}
+#harvest-complete-preview:not([data-appearance-theme="original"]) .hv-phone :is(.pa-row-icon,.hx-icon-tile){background:var(--hv-primary-soft);color:var(--hv-on-primary-soft)}

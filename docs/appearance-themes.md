@@ -56,3 +56,7 @@ Product/community artwork, dark video stages, document paper and the publishing 
 `tests/control-contrast.test.mjs` additionally checks consuming controls in the mounted DOM using the generated stylesheet with active theme variables resolved to concrete colors. This catches missing CSS bindings and faint selected states that root-token checks alone cannot detect. It is a resolved CSS/DOM regression check; it does not substitute for visual browser review.
 
 Run `npm test` and `npm run build`. Generate a matching in-chat preview with `node scripts/build-harvest.mjs --preview /workspace/harvest-appearance.html --mode ministry --screen appearance`.
+
+### Theme identity on the actual mobile controls
+
+The accent contrast adjustment now starts with the theme primary hue and blends it into the card surface until the selection is distinguishable, rather than neutralizing an already faint fill. The primary action (+) uses the source primary and its paired readable foreground. Learning-card tints, profile and shortcut marks respond to the chosen palette; symbolic community tiles use paired inks and fills derived from the primary and chart colors. Original keeps its approved shortcut and create-button appearance. Existing text contrast targets and thin pill outlines are retained. Actual uploaded artwork and media are not recolored. The two identical source color palettes remain identical.
