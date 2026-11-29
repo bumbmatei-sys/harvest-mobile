@@ -26,6 +26,8 @@ npm start
 
 `src/harvest/base.html` owns the compact mobile shell and shared social publishing flow. The `common`, `office`, `people`, `store`, `publish`, `core`, and `community` JavaScript/CSS modules contain the feature screens and local interactions. `shared.js` connects shared records; `integrate.js` owns routing and persistence.
 
+The free account has four dedicated screen modules: `personal-account` (Home, Discover, checkout, profile and preferences), `personal-learning` (courses, lessons, notes, resources and downloads), `personal-bible` (reader, plans and annotations), and `personal-connect` (communities, conversations and events). They reuse shared product, learning and community records while keeping the ministry screen modules separate. See [the personal experience screen map](docs/personal-experience.md) for the navigation and interaction coverage.
+
 `scripts/build-harvest.mjs` combines those editable modules into ordinary JavaScript and CSS imports. `src/components/harvest-app.tsx` mounts them directly inside React, with a typed boundary and complete event/timer cleanup for route changes and Strict Mode. Icons are bundled locally and rendered only inside the mounted app.
 
 `create-menu.css` styles the two-column creation pills. `navigation.js` and `navigation.css` add bottom-tab shortcuts: hold a tab to choose one of its primary sections. Regular taps still navigate directly. Right-click and Arrow Up provide desktop and keyboard access; Escape or an outside tap dismisses the menu. Tabs with a single primary section open directly.
@@ -36,6 +38,9 @@ To generate an in-chat HTML fragment from exactly the same source:
 
 ```sh
 node scripts/build-harvest.mjs --preview /absolute/path/harvest-preview.html
+
+# Open the same app directly in the free personal account:
+node scripts/build-harvest.mjs --preview /absolute/path/harvest-personal.html --mode personal
 ```
 
 The fragment uses the chat host's Lucide icons. The Next.js app continues to bundle its own icons.

@@ -189,11 +189,11 @@ test("Personal section navigation works and course or lesson footers replace the
     assertFloating(app, { create: false });
     app.click("secondary", "Notes");
     assertFloating(app);
-    assert.ok(app.root.querySelector(".st-note-grid"));
+    assert.ok(app.root.querySelector(".pl-note-row"));
     assert.equal(app.element("secondary", "Notes").getAttribute("aria-pressed"), "true");
 
     app.click("secondary", "Learning");
-    app.click("st-learn", "p1");
+    app.click("pl-course", "p1");
     assertFocused(app);
     assert.ok(app.root.querySelector('.hv-bottom [data-action="st-continue-lesson"]'), "Course access keeps its Continue learning action");
     app.click("st-continue-lesson");

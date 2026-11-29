@@ -7,8 +7,9 @@ const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const source = path.join(repo, "src", "harvest");
 const generated = path.join(source, "generated");
 const featureModules = ["common", "office", "people", "store", "publish", "core", "community"];
-const cssModules = [...featureModules, "create-menu", "navigation"];
-const jsModules = [...featureModules, "shared", "integrate", "navigation"];
+const personalModules = ["personal-account", "personal-learning", "personal-bible", "personal-connect"];
+const cssModules = [...featureModules, ...personalModules, "create-menu", "navigation"];
+const jsModules = [...featureModules, ...personalModules, "shared", "integrate", "navigation"];
 const files = ["base.html", ...cssModules.map((name) => `${name}.css`), ...jsModules.map((name) => `${name}.js`)];
 const input = new Map(await Promise.all(files.map(async (name) => [name, await readFile(path.join(source, name), "utf8")])));
 
@@ -118,11 +119,15 @@ const previewFlag = process.argv.indexOf("--preview");
 if (previewFlag !== -1) {
   const destination = process.argv[previewFlag + 1];
   if (!destination) throw new Error("--preview requires an HTML output path.");
+  const modeFlag = process.argv.indexOf("--mode");
+  const previewMode = modeFlag === -1 ? "ministry" : process.argv[modeFlag + 1];
+  if (!["ministry", "personal"].includes(previewMode)) throw new Error("--mode must be ministry or personal.");
   const previewName = path.basename(destination, path.extname(destination)).toLowerCase().replace(/[^a-z0-9-]/g, "-");
   const previewId = `harvest-preview-${previewName}`;
   const scopePreview = (text) => text.replaceAll("harvest-mobile-revised-preview", previewId);
   const previewRuntime = scopePreview(runtime.replace("export function mountHarvest", "function mountHarvest"));
   const preview = scopePreview(shell) + "\n<style>\n" + scopePreview(css) + "\n</style>\n<script>\n(() => {\n" + previewRuntime + `\nmountHarvest(document.getElementById(${JSON.stringify(previewId)}), {
+  mode: ${JSON.stringify(previewMode)},
   renderIcons: (_root, options) => globalThis.lucide?.createIcons(options)
 });
 })();
