@@ -133,7 +133,8 @@ if (previewFlag !== -1) {
   const previewId = `harvest-preview-${previewName}`;
   const scopePreview = (text) => text.replaceAll("harvest-mobile-revised-preview", previewId);
   const previewRuntime = scopePreview(runtime.replace("export function mountHarvest", "function mountHarvest"));
-  const preview = scopePreview(shell) + "\n<style>\n" + scopePreview(css) + `\n#${previewId} .hv-phone { height: min(480px, 100dvh); max-height: 100dvh; }\n#${previewId} .hv-body { min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; }\n#${previewId} .hv-body.ap-settings-body { scrollbar-width: thin; overscroll-behavior-y: auto; }\n#${previewId} .hv-body.ap-settings-body::-webkit-scrollbar { display: block; width: 4px; }\n#${previewId} .hv-body.ap-settings-body::-webkit-scrollbar-thumb { background: var(--hv-muted); border-radius: 4px; }\n` + "\n</style>\n<script>\n(() => {\n" + previewRuntime + `\nmountHarvest(document.getElementById(${JSON.stringify(previewId)}), {
+  // Keep the shared portrait phone height; the chat iframe must not cap it.
+  const preview = scopePreview(shell) + "\n<style>\n" + scopePreview(css) + `\n#${previewId} .hv-body { min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; }\n#${previewId} .hv-body.ap-settings-body { scrollbar-width: thin; overscroll-behavior-y: auto; }\n#${previewId} .hv-body.ap-settings-body::-webkit-scrollbar { display: block; width: 4px; }\n#${previewId} .hv-body.ap-settings-body::-webkit-scrollbar-thumb { background: var(--hv-muted); border-radius: 4px; }\n` + "\n</style>\n<script>\n(() => {\n" + previewRuntime + `\nmountHarvest(document.getElementById(${JSON.stringify(previewId)}), {
   mode: ${JSON.stringify(previewMode)},
   initialScreen: ${JSON.stringify(previewScreen)},
   renderIcons: (_root, options) => globalThis.lucide?.createIcons(options)

@@ -45,6 +45,8 @@ node scripts/build-harvest.mjs --preview /absolute/path/harvest-personal.html --
 
 The fragment uses the chat host's Lucide icons. The Next.js app continues to bundle its own icons.
 
+Previews use the shared portrait phone shell: up to 398px wide and 804px tall, or 780px tall at narrow widths. The phone height is independent of the surrounding chat iframe; the content scrolls inside the phone with navigation anchored at its bottom.
+
 ## Appearance in both apps
 
 Ministry: profile → Workspace settings → Appearance. Personal: profile → Preferences → Appearance. Both use the same 12-theme picker and independent Day, Night and System choices. Changes apply immediately across the app and persist when navigating, switching accounts or reopening it. Original Night preserves the approved mobile palette, and Original restores that look without resetting the chosen color mode.
