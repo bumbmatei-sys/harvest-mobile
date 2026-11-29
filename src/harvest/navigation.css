@@ -1,3 +1,18 @@
+#harvest-complete-preview .hv-phone.hv-floating-navigation{--hv-navigation-clearance:98px;--hv-section-control-size:44px}
+#harvest-complete-preview .hv-phone.hv-with-section-dock{--hv-navigation-clearance:152px}
+#harvest-complete-preview .hv-phone.hv-floating-navigation>.hv-body{padding-bottom:var(--hv-navigation-clearance);scroll-padding-bottom:var(--hv-navigation-clearance)}
+#harvest-complete-preview .hv-bottom.hv-floating-bottom{position:absolute;inset:auto 0 15px;display:flex;flex-direction:column;gap:10px;padding:0 13px 4px;background:transparent;pointer-events:none}
+#harvest-complete-preview .hv-floating-bottom>.hv-nav{pointer-events:auto}
+#harvest-complete-preview .hv-section-dock{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;gap:8px}
+#harvest-complete-preview .hv-section-dock.hv-section-dock-create{display:grid;grid-template-columns:minmax(0,1fr) var(--hv-section-control-size)}
+#harvest-complete-preview .hv-section-dock>.hv-secondary-wrap{justify-self:center;min-width:0;max-width:100%;margin:0}
+#harvest-complete-preview .hv-section-dock .hv-secondary{height:var(--hv-section-control-size);max-width:100%;align-items:center;pointer-events:auto;border-color:#3b3f44;box-shadow:0 3px 10px #0002}
+#harvest-complete-preview .hv-section-dock .hv-secondary button{height:34px;min-height:34px}
+#harvest-complete-preview .hv-section-dock>.hv-fab{position:static;width:var(--hv-section-control-size);height:var(--hv-section-control-size);min-width:var(--hv-section-control-size);pointer-events:auto}
+#harvest-complete-preview .hv-section-dock>.hv-fab svg{width:22px;height:22px}
+#harvest-complete-preview .hv-phone.hv-floating-navigation>.hv-home-indicator{position:absolute;inset:auto 0 0;background:transparent;pointer-events:none}
+#harvest-complete-preview .hv-phone.hv-floating-navigation>.hv-toast{bottom:var(--hv-navigation-clearance)}
+#harvest-complete-preview .hv-phone.hv-floating-navigation .st-verse-actions{bottom:var(--hv-navigation-clearance)}
 #harvest-complete-preview .hv-nav [aria-haspopup="menu"]{-webkit-touch-callout:none;user-select:none}
 #harvest-complete-preview .hv-nav-shortcuts-host{position:absolute;inset:0;z-index:15;pointer-events:none}
 #harvest-complete-preview .hv-nav-shortcuts-dismiss{position:absolute;inset:0;pointer-events:auto;background:transparent}

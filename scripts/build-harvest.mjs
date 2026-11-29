@@ -118,7 +118,8 @@ const previewFlag = process.argv.indexOf("--preview");
 if (previewFlag !== -1) {
   const destination = process.argv[previewFlag + 1];
   if (!destination) throw new Error("--preview requires an HTML output path.");
-  const previewId = "harvest-mobile-shortcuts-preview";
+  const previewName = path.basename(destination, path.extname(destination)).toLowerCase().replace(/[^a-z0-9-]/g, "-");
+  const previewId = `harvest-preview-${previewName}`;
   const scopePreview = (text) => text.replaceAll("harvest-mobile-revised-preview", previewId);
   const previewRuntime = scopePreview(runtime.replace("export function mountHarvest", "function mountHarvest"));
   const preview = scopePreview(shell) + "\n<style>\n" + scopePreview(css) + "\n</style>\n<script>\n(() => {\n" + previewRuntime + `\nmountHarvest(document.getElementById(${JSON.stringify(previewId)}), {

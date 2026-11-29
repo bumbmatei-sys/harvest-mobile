@@ -389,10 +389,10 @@ function renderBody(){
 }
 function render(keepScroll=false){
  const y=keepScroll?body.scrollTop:0;
- const secondaryScroll=header.querySelector('.hv-secondary')?.scrollLeft||0;
+ const secondaryScroll=bottom.querySelector('.hv-secondary')?.scrollLeft||0;
  const chipScroll=header.querySelector('.hv-accounts-tabs')?.scrollLeft||0;
  renderHeader();renderBody();renderBottom();renderOverlay();refreshIcons();body.scrollTop=y;
- const secondary=header.querySelector('.hv-secondary');if(secondary){secondary.scrollLeft=secondaryScroll;const active=secondary.querySelector('.hv-on');if(active){const left=active.offsetLeft-secondary.offsetLeft;if(left<secondary.scrollLeft||left+active.offsetWidth>secondary.scrollLeft+secondary.clientWidth)secondary.scrollLeft=Math.max(0,left-(secondary.clientWidth-active.offsetWidth)/2);}}
+ const secondary=bottom.querySelector('.hv-secondary');if(secondary){secondary.scrollLeft=secondaryScroll;const active=secondary.querySelector('.hv-on');if(active&&secondary.clientWidth){const left=active.offsetLeft-secondary.offsetLeft;if(left<secondary.scrollLeft||left+active.offsetWidth>secondary.scrollLeft+secondary.clientWidth)secondary.scrollLeft=Math.max(0,left-(secondary.clientWidth-active.offsetWidth)/2);}}
  const chips=header.querySelector('.hv-accounts-tabs');if(chips){chips.scrollLeft=chipScroll;const active=chips.querySelector('.hv-on');if(active){const left=active.offsetLeft-chips.offsetLeft;if(left<chips.scrollLeft||left+active.offsetWidth>chips.scrollLeft+chips.clientWidth)chips.scrollLeft=Math.max(0,left-(chips.clientWidth-active.offsetWidth)/2);}}
 }
 const creationGroups={Office:['Email','Task','Appointment','Document','Spreadsheet','Upload file'],Ministry:['Event','Campaign','Livestream','Volunteer'],People:['Contact','Company','Pipeline','Form','QR & Link','Follow-up'],Giving:['Donation','Fundraiser','Pledge','Fund'],Publish:['Social post','Newsletter','Automation','Article','Link in bio','Ad campaign'],Store:['Course','Digital product','Coaching','Membership','Workshop','Coupon','Community']};

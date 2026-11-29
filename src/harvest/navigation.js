@@ -26,7 +26,9 @@ const NavigationShortcuts=(()=>{
   const frame=phone.getBoundingClientRect(),anchor=trigger.getBoundingClientRect();
   const frameWidth=frame.width||phone.clientWidth||398,width=Math.min(198,frameWidth-24);
   const left=Math.max(12,Math.min(anchor.left-frame.left+anchor.width/2-width/2,frameWidth-width-12));
-  const bottomOffset=Math.max(88,frame.bottom-anchor.top+9);
+  const dockTop=bottom.querySelector('.hv-section-dock')?.getBoundingClientRect().top;
+  const anchorTop=dockTop>0?Math.min(anchor.top,dockTop):anchor.top;
+  const bottomOffset=Math.max(88,frame.bottom-anchorTop+9);
   host.innerHTML=`<div class="hv-nav-shortcuts-dismiss" data-action="nav-shortcuts-dismiss" aria-hidden="true"></div><div class="hv-nav-shortcuts" role="menu" aria-label="${escape(nav)} sections" style="left:${Math.round(left)}px;bottom:${Math.round(bottomOffset)}px;width:${width}px"><span class="hv-nav-shortcuts-label">${escape(nav)}</span>${choices.map(primary=>button(icon(groupIcons[primary]||'folder')+`<span>${escape(primary==='MyLibrary'?'Your library':primary)}</span>`+(state.nav===nav&&state.primary===primary?icon('check','hv-nav-shortcut-check'):''),'nav-shortcut',[nav,primary].join('|'),'hv-nav-shortcut',`role="menuitemradio" aria-checked="${state.nav===nav&&state.primary===primary}"`)).join('')}</div>`;
   bottom.querySelectorAll('[aria-expanded="true"]').forEach(el=>el.setAttribute('aria-expanded','false'));
   host.hidden=false;trigger.setAttribute('aria-expanded','true');refreshIcons();
@@ -92,4 +94,18 @@ const NavigationShortcuts=(()=>{
  return {decorate,close};
 })();
 const renderBottomWithShortcuts=renderBottom;
-renderBottom=function(){NavigationShortcuts.close(false);renderBottomWithShortcuts();NavigationShortcuts.decorate();};
+renderBottom=function(){
+ const previous=bottom.querySelector('.hv-secondary'),previousSection=previous?.dataset.section,previousScroll=previous?.scrollLeft||0;
+ NavigationShortcuts.close(false);renderBottomWithShortcuts();
+ const floating=!!bottom.querySelector('.hv-nav'),hasSectionDock=!!bottom.querySelector('.hv-section-dock');
+ bottom.classList.toggle('hv-floating-bottom',floating);
+ phone.classList.toggle('hv-floating-navigation',floating);
+ phone.classList.toggle('hv-with-section-dock',hasSectionDock);
+ const secondary=bottom.querySelector('.hv-secondary');
+ if(secondary&&secondary.dataset.section===previousSection)secondary.scrollLeft=previousScroll;
+ if(secondary?.clientWidth){
+  const active=secondary.querySelector('.hv-on');
+  if(active){const left=active.offsetLeft-secondary.offsetLeft;if(left<secondary.scrollLeft||left+active.offsetWidth>secondary.scrollLeft+secondary.clientWidth)secondary.scrollLeft=Math.max(0,left-(secondary.clientWidth-active.offsetWidth)/2);}
+ }
+ NavigationShortcuts.decorate();
+};

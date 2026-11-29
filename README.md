@@ -30,6 +30,8 @@ npm start
 
 `create-menu.css` styles the two-column creation pills. `navigation.js` and `navigation.css` add bottom-tab shortcuts: hold a tab to choose one of its primary sections. Regular taps still navigate directly. Right-click and Arrow Up provide desktop and keyboard access; Escape or an outside tap dismisses the menu. Tabs with a single primary section open directly.
 
+Primary sections stay at the top. The secondary section pills sit above the main navigation with a matching 44px create button on the right. Both rows float over the content with a transparent surrounding area; the scroll view extends behind them and has enough end padding to reveal its last items. AI and community chats reserve room for their composers, while creation and detail screens keep their own action footers.
+
 To generate an in-chat HTML fragment from exactly the same source:
 
 ```sh
