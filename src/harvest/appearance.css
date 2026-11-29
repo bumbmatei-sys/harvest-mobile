@@ -1,0 +1,51 @@
+#harvest-complete-preview .ap-settings-body{padding-top:8px!important;padding-bottom:30px!important}
+#harvest-complete-preview .ap-current{display:flex;align-items:center;gap:12px;padding:14px 0 22px}
+#harvest-complete-preview .ap-current-icon{display:grid;place-items:center;width:39px;height:42px;border-radius:13px;background:var(--hv-primary-soft);color:var(--hv-on-primary-soft);flex-shrink:0}
+#harvest-complete-preview .ap-current-icon svg{width:20px;height:20px}
+#harvest-complete-preview .ap-current strong{font-size:14px;font-weight:500;line-height:1.5}
+#harvest-complete-preview .ap-current small{font-size:11px;color:var(--hv-muted);line-height:1.7}
+#harvest-complete-preview .ap-section{margin-bottom:25px}
+#harvest-complete-preview .ap-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+#harvest-complete-preview .ap-section-heading h2{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:500;letter-spacing:-.2px}
+#harvest-complete-preview .ap-section-heading h2 span{color:var(--hv-muted);font-weight:400;font-size:12px}
+#harvest-complete-preview .ap-mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#harvest-complete-preview .ap-mode-choice,#harvest-complete-preview .ap-theme-choice{display:block;width:100%;min-width:0;text-align:center;border-radius:15px;touch-action:manipulation}
+#harvest-complete-preview .ap-mini{position:relative;display:block;overflow:hidden;padding:9px;border:1px solid var(--hv-border);border-radius:14px;background:var(--ap-page);aspect-ratio:1.48}
+#harvest-complete-preview .ap-mini-window{position:relative;display:block;width:100%;height:100%;border:1px solid var(--ap-line);border-radius:9px;background:var(--ap-card);box-shadow:0 1px 3px #0000000c}
+#harvest-complete-preview .ap-mini-lines{position:absolute;top:11px;left:10px;width:48%;display:flex;flex-direction:column;gap:5px}
+#harvest-complete-preview .ap-mini-lines>span{display:block;height:4px;border-radius:3px;background:var(--ap-ink);opacity:.58}
+#harvest-complete-preview .ap-mini-lines>span:last-child{width:64%;opacity:.4}
+#harvest-complete-preview .ap-mini-dot{position:absolute;right:10px;bottom:10px;width:16px;height:16px;border-radius:50%;background:var(--ap-accent)}
+#harvest-complete-preview .ap-mini-system{background:linear-gradient(145deg,var(--ap-day) 49.5%,var(--ap-night) 50%)}
+#harvest-complete-preview .ap-mini-system .ap-mini-window{background:linear-gradient(145deg,var(--ap-day-card) 49.5%,var(--ap-night-card) 50%);border-color:var(--hv-border)}
+#harvest-complete-preview .ap-mini-system .ap-mini-lines{mix-blend-mode:difference}
+#harvest-complete-preview .ap-mini-system .ap-mini-lines>span{background:#ffffff}
+#harvest-complete-preview .ap-mode-label{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;min-height:37px;color:var(--hv-muted)}
+#harvest-complete-preview .ap-mode-label svg{width:13px;height:13px}
+#harvest-complete-preview .ap-mode-choice.ap-is-selected .ap-mini,#harvest-complete-preview .ap-theme-choice.ap-is-selected .ap-mini{border-color:var(--hv-sage);box-shadow:0 0 0 2px var(--hv-sage)}
+#harvest-complete-preview .ap-is-selected .ap-mode-label,#harvest-complete-preview .ap-is-selected .ap-theme-label{color:var(--hv-sage)}
+#harvest-complete-preview .ap-system-note{font-size:11px;color:var(--hv-muted);padding-top:3px;text-align:center}
+#harvest-complete-preview .ap-original{display:flex;align-items:center;gap:5px;min-height:33px;padding:0 2px;color:var(--hv-muted);font-size:11px}
+#harvest-complete-preview .ap-original[aria-pressed=true]{color:var(--hv-sage)}
+#harvest-complete-preview .ap-original svg{width:13px;height:13px}
+#harvest-complete-preview .ap-search{display:flex;align-items:center;gap:9px;min-height:42px;padding:6px 12px;margin:1px 0 18px;background:var(--hv-surface);border:1px solid var(--hv-border);border-radius:24px;color:var(--hv-muted)}
+#harvest-complete-preview .ap-search>svg{width:15px;height:15px}
+#harvest-complete-preview .ap-search input{border:0;outline-offset:3px;background:transparent;color:var(--hv-fg);min-width:0;width:100%;font-size:12px}
+#harvest-complete-preview .ap-search input::placeholder{color:var(--hv-muted)}
+#harvest-complete-preview .ap-clear{display:grid;place-items:center;flex-shrink:0;width:28px;height:28px;border-radius:50%}
+#harvest-complete-preview .ap-clear svg{width:14px;height:14px}
+#harvest-complete-preview .ap-theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 14px}
+#harvest-complete-preview .ap-theme-choice .ap-mini{padding:11px;border-radius:17px;aspect-ratio:1.48}
+#harvest-complete-preview .ap-theme-choice .ap-mini-window{border-radius:11px}
+#harvest-complete-preview .ap-theme-choice .ap-mini-lines{top:13px;left:12px;gap:6px}
+#harvest-complete-preview .ap-theme-choice .ap-mini-lines>span{height:5px}
+#harvest-complete-preview .ap-theme-choice .ap-mini-dot{width:19px;height:19px;right:12px;bottom:12px}
+#harvest-complete-preview .ap-preview-wrap{display:block;position:relative}
+#harvest-complete-preview .ap-selection-check{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--hv-sage);color:var(--hv-bg);box-shadow:0 0 0 2px var(--hv-bg)}
+#harvest-complete-preview .ap-selection-check svg{width:13px;height:13px;stroke-width:2.2}
+#harvest-complete-preview .ap-theme-label{display:block;padding:10px 4px 0;min-height:40px;font-size:12px;line-height:1.5;color:var(--hv-fg);overflow-wrap:anywhere}
+#harvest-complete-preview .ap-no-results{grid-column:1/-1;padding:30px 10px;color:var(--hv-muted);font-size:13px;text-align:center}
+#harvest-complete-preview .ap-selection-status{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;color:var(--hv-muted);padding:16px 0 3px;border-top:1px solid var(--hv-border)}
+#harvest-complete-preview .ap-selection-status span{font-size:11px;white-space:nowrap}
+#harvest-complete-preview .hv-phone :is(input[type=checkbox],input[type=radio]){accent-color:var(--hv-sage)}
+@media(max-width:350px){#harvest-complete-preview .ap-mode-grid{gap:7px}#harvest-complete-preview .ap-mini{padding:7px}#harvest-complete-preview .ap-mini-lines{left:7px;top:9px}#harvest-complete-preview .ap-mini-dot{right:7px;bottom:8px;width:13px;height:13px}#harvest-complete-preview .ap-theme-grid{gap:14px 12px}#harvest-complete-preview .ap-theme-label{font-size:11px}#harvest-complete-preview .ap-selection-status{flex-wrap:wrap;gap:3px}}

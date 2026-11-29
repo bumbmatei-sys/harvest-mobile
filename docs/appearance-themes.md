@@ -1,0 +1,52 @@
+# Shared Appearance settings
+
+Appearance is available in both the ministry and personal account. It uses one theme registry and the existing phone shell, settings navigation and persistence model. The feature changes semantic colors, keeping the approved typography, sizing, layout, floating navigation and component behavior.
+
+## Requirement and sources
+
+The original twelve selections are listed in Harvest V2's [founder-selected theme specification](https://github.com/bumbmatei-sys/harvest-v2/blob/main/docs/design/theme-candidates.md), linked from the [design-system specification](https://github.com/bumbmatei-sys/harvest-v2/blob/main/docs/design-system.md). Source document blob hashes reviewed on 29 November 2026 were `237c84756da11f14a44d1bfc0f20234bc8d7ddae` and `3d0887c1ff8a035f70e45fb9bdde091f43781548`. The later Petrol & Ember addition is outside the requested original twelve.
+
+The exact light/dark color definitions were retrieved from each author's public Copy CSS payload on 21st.dev. Only color token values are used; no component code, fonts, templates or artwork was imported.
+
+| Theme | Primary source |
+| --- | --- |
+| Claude | https://21st.dev/@serafimcloud/themes/claude |
+| Sage Garden | https://21st.dev/@serafimcloud/themes/sage-garden |
+| Amber Slate | https://21st.dev/@serafimcloud/themes/amber-slate |
+| Supabase | https://21st.dev/@serafimcloud/themes/supabase |
+| Indigo Mono | https://21st.dev/@serafimcloud/themes/indigo-mono |
+| Amber Hearth | https://21st.dev/@serafimcloud/themes/amber-hearth |
+| Darkmatter | https://21st.dev/@serafimcloud/themes/darkmatter |
+| Meridian Blue | https://21st.dev/@serafimcloud/themes/meridian-blue |
+| Discord Linen | https://21st.dev/@serafimcloud/themes/discord-linen |
+| Honey Glow | https://21st.dev/@serafimcloud/themes/honey-glow |
+| Honey Glow Gold | https://21st.dev/@serafimcloud/themes/honey-glow-gold |
+| Taranom Emerald Gold | https://21st.dev/@rashidhamedas/themes/taranom-emerald-gold-1784716637053 |
+
+### Normalization and faithful adaptation
+
+- `appearance-palettes.js` retains the source's semantic color values, converted from hex, HSL or OKLCH to sRGB hex. Taranom's bare HSL triplets are normalized as HSL colors. Discord Linen's published light ring token is missing a closing parenthesis; its normalized color is `#999999`.
+- Amber Hearth and Darkmatter publish identical light/dark color tokens. Their source fonts differ, but mobile typography stays consistent. Both names remain selectable as requested; the color layer intentionally does not invent a difference between them.
+- Source primary fills remain intact. Foreground colors are adjusted only when needed for 4.5:1 contrast on the app's main surfaces or primary controls. Muted text and links are also checked against the surfaces where they appear. The source values remain separately available in the registry.
+- Raised surfaces, tinted selections and support colors are derived from the chosen palette. Success, warning and error colors retain their meaning across palettes. A dark preset with a white secondary button does not turn every raised panel white.
+- The original approved mobile palette remains the default in Night mode and can be restored with Original. It is separate from the twelve requested optional themes.
+
+## Interaction and persistence
+
+Day, Night and System are separate from the theme choice. The mode picker uses miniature light, dark and diagonal split previews; the twelve theme buttons use the same miniature-window design in a two-column grid, selected outlines and checkmarks. Theme search changes the visible choices without losing the active selection. Changes apply immediately and save automatically.
+
+The personal entry is Profile → Preferences → Appearance. The ministry entry is Profile → Workspace settings → Appearance. Back returns to the settings context that opened the screen. The screen hides global creation and navigation, matching other focused settings pages.
+
+Validated preferences use `harvest-appearance-v1` in browser storage. App switching keeps the same preferences. System mode follows `prefers-color-scheme` changes; explicit modes remain fixed. Mount cleanup removes storage/media listeners, including Strict Mode remounts. Invalid stored values fall back to Original Night.
+
+## Theme coverage and intentional exceptions
+
+Shared tokens cover the shell, navigation, creation menu, forms, inbox, AI, posts, communities, learning and account screens. Existing colored icon pills keep their roles using theme-aware support colors. Floating navigation's surrounding container stays transparent.
+
+Product/community artwork, dark video stages, document paper and the publishing editor's own page-theme previews keep their intentional colors. The default Bible reader follows the app; explicit Paper and Sepia reading modes remain independent.
+
+## Verification
+
+`tests/appearance.test.mjs` exercises both settings entrances, every theme in both modes, selection states, essential text/button contrast, Original restore, search, navigation/account switching, persistence, invalid preferences and live System changes with listener cleanup. Other UI tests continue to cover the established ministry/personal flows. CSS conversion preserved existing non-color layout declarations.
+
+Run `npm test` and `npm run build`. Generate a matching in-chat preview with `node scripts/build-harvest.mjs --preview /workspace/harvest-appearance.html --mode ministry --screen appearance`.

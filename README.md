@@ -45,4 +45,16 @@ node scripts/build-harvest.mjs --preview /absolute/path/harvest-personal.html --
 
 The fragment uses the chat host's Lucide icons. The Next.js app continues to bundle its own icons.
 
+## Appearance in both apps
+
+Ministry: profile → Workspace settings → Appearance. Personal: profile → Preferences → Appearance. Both use the same 12-theme picker and independent Day, Night and System choices. Changes apply immediately across the app and persist when navigating, switching accounts or reopening it. Original Night preserves the approved mobile palette, and Original restores that look without resetting the chosen color mode.
+
+`appearance-palettes.js` contains the sourced palette values; `appearance.js` maps them to shared semantic tokens, checks essential color-pair contrast and manages preferences. `appearance.css` styles the miniature theme previews. Typography, sizing, floating navigation and page layouts stay shared. [Theme sources and implementation notes](docs/appearance-themes.md) document the exact 12 selections and palette adaptations.
+
+To open the interactive preview directly in Appearance:
+
+```sh
+node scripts/build-harvest.mjs --preview /absolute/path/harvest-appearance.html --mode ministry --screen appearance
+```
+
 The app uses local sample data. Drafts and supported workspace data persist in browser storage. Social publishing, messages, payments, account connections, and AI responses in this prototype do not contact live services.

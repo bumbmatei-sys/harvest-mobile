@@ -1,8 +1,8 @@
 const workspaceModules=[CoreModule,OfficeModule,PeopleModule,StoreModule,PublishModule,CommunityModule];
 const personalModules=[PersonalAccount,PersonalLearning,PersonalBible,PersonalConnect];
 // Keep the original module order stable for existing saved previews.
-const allModules=[...workspaceModules,...personalModules];
-function activeModules(){return state.mode==='personal'?[...personalModules,...workspaceModules]:workspaceModules;}
+const allModules=[...workspaceModules,...personalModules,AppearanceModule];
+function activeModules(){return state.mode==='personal'?[AppearanceModule,...personalModules,...workspaceModules]:[AppearanceModule,...workspaceModules];}
 const baseRenderBody=renderBody,baseRenderHeader=renderHeader,baseRenderBottom=renderBottom,baseRenderOverlay=renderOverlay,baseSearchResults=searchResults;
 communityScreen=function(){return state.mode==='personal'?PersonalConnect.communityView():CommunityModule.view();};
 const baseQuickActions=quickActions;
@@ -19,7 +19,7 @@ navs.People.CRM=navs.People.CRM.filter(tab=>tab!=='Forms');
 if(!navs.Publish.Website.includes('Analytics'))navs.Publish.Website.push('Analytics');
 Object.assign(iconMap,{Yours:'users-round',Browse:'compass',Learning:'graduation-cap',Notes:'notebook-pen',Resources:'folder',Downloads:'download',Read:'book-open',Plans:'list-checks',Bookmarks:'bookmark',Upcoming:'calendar-clock',Past:'history',Library:'library',Bible:'book-open',Overview:'layout-dashboard'});
 function getNavs(){return state.mode==='personal'?StoreModule.freeNavs:navs;}
-function searchableModules(){return state.mode==='personal'?personalModules:workspaceModules;}
+function searchableModules(){return [AppearanceModule,...(state.mode==='personal'?personalModules:workspaceModules)];}
 function extChrome(){if(state.page!=='main')return null;if(state.community)return state.mode==='personal'?PersonalConnect.chrome():null;for(const m of activeModules()){const chrome=m.chrome?.();if(chrome)return chrome;}return null;}
 function isAIChatScreen(){return state.mode!=='personal'&&state.page==='main'&&state.nav==='AI'&&!state.community&&!CoreModule.data.screen&&!CoreModule.data.aiPanel;}
 function showGlobalCreate(){

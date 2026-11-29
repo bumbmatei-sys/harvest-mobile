@@ -8,8 +8,8 @@ const source = path.join(repo, "src", "harvest");
 const generated = path.join(source, "generated");
 const featureModules = ["common", "office", "people", "store", "publish", "core", "community"];
 const personalModules = ["personal-account", "personal-learning", "personal-bible", "personal-connect"];
-const cssModules = [...featureModules, ...personalModules, "create-menu", "navigation"];
-const jsModules = [...featureModules, ...personalModules, "shared", "integrate", "navigation"];
+const cssModules = [...featureModules, ...personalModules, "create-menu", "navigation", "appearance"];
+const jsModules = [...featureModules, ...personalModules, "appearance-palettes", "appearance", "shared", "integrate", "navigation"];
 const files = ["base.html", ...cssModules.map((name) => `${name}.css`), ...jsModules.map((name) => `${name}.js`)];
 const input = new Map(await Promise.all(files.map(async (name) => [name, await readFile(path.join(source, name), "utf8")])));
 
@@ -49,6 +49,7 @@ export function mountHarvest(root, options = {}) {
   if (!root || !root.querySelector) throw new TypeError('A Harvest root element is required.');
   let disposed = false;
   const listeners = [], timers = new Set(), frames = new Set(), objectURLs = new Set();
+  const registerCleanup = (callback) => listeners.push(callback);
   const listenRoot = (name, listener, listenerOptions) => {
     root.addEventListener(name, listener, listenerOptions);
     listeners.push(() => root.removeEventListener(name, listener, listenerOptions));
@@ -89,6 +90,8 @@ ${body}
     state.mode = options.mode === 'personal' ? 'personal' : 'ministry';
     state.nav = 'Home'; state.primary = Object.keys(getNavs().Home)[0];
     state.secondary = getNavs().Home[state.primary][0];
+    AppearanceModule.initialize();
+    if (options.initialScreen === 'appearance') AppearanceModule.open();
     render();
     return dispose;
   } catch (error) {
@@ -101,6 +104,7 @@ const declarations = `export type HarvestMode = "ministry" | "personal";
 export type HarvestIconOptions = { attrs?: Record<string, string | number> };
 export type HarvestMountOptions = {
   mode?: HarvestMode;
+  initialScreen?: "home" | "appearance";
   renderIcons?: (root: HTMLElement, options?: HarvestIconOptions) => void;
 };
 export function mountHarvest(root: HTMLElement, options?: HarvestMountOptions): () => void;
@@ -122,12 +126,16 @@ if (previewFlag !== -1) {
   const modeFlag = process.argv.indexOf("--mode");
   const previewMode = modeFlag === -1 ? "ministry" : process.argv[modeFlag + 1];
   if (!["ministry", "personal"].includes(previewMode)) throw new Error("--mode must be ministry or personal.");
+  const screenFlag = process.argv.indexOf("--screen");
+  const previewScreen = screenFlag === -1 ? "home" : process.argv[screenFlag + 1];
+  if (!["home", "appearance"].includes(previewScreen)) throw new Error("--screen must be home or appearance.");
   const previewName = path.basename(destination, path.extname(destination)).toLowerCase().replace(/[^a-z0-9-]/g, "-");
   const previewId = `harvest-preview-${previewName}`;
   const scopePreview = (text) => text.replaceAll("harvest-mobile-revised-preview", previewId);
   const previewRuntime = scopePreview(runtime.replace("export function mountHarvest", "function mountHarvest"));
   const preview = scopePreview(shell) + "\n<style>\n" + scopePreview(css) + "\n</style>\n<script>\n(() => {\n" + previewRuntime + `\nmountHarvest(document.getElementById(${JSON.stringify(previewId)}), {
   mode: ${JSON.stringify(previewMode)},
+  initialScreen: ${JSON.stringify(previewScreen)},
   renderIcons: (_root, options) => globalThis.lucide?.createIcons(options)
 });
 })();
